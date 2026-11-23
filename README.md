@@ -1,6 +1,6 @@
-# landing-velocity
+# landing-trinautta
 
-Sitio de la empresa VeloCityLab (velocitylab.com.ar). Astro estático; las charlas (Disertaciones) se leen de la base propia en Supabase con `site = 'velocity'`. Nació de otro repo; el paso a paso de la separación está en `D:\Dev\_Mauglab\contabo\docs\separacion_repos.md`.
+Sitio de la empresa Trinautta Labs (trinautta.com). Astro estático; las charlas (Disertaciones) se leen de la base propia en Supabase con `site = 'velocity'`. Nació de otro repo; el paso a paso de la separación está en `D:\Dev\_Mauglab\contabo\docs\separacion_repos.md`.
 
 ## Desarrollo
 ```bash

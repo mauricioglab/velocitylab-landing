@@ -23,13 +23,12 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Raleway:wght@300;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
 
 <header class="site-header">
   <div class="sh-row">
     <a class="sh-brand" href={nav.brand.href}>
-      {nav.brand.icon && <img src={nav.brand.icon} alt="" class="sh-brand-icon" />}
-      <span>{nav.brand.name}</span>
+      <img src={nav.brand.icon} alt={nav.brand.name} class="sh-brand-logo" />
     </a>
 
     <nav class="sh-nav" aria-label="Sitio">
@@ -103,7 +102,8 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
 </header>
 
 <style is:global>
-  :root { --site-header-h: 64px; }
+  :root { --site-header-h: 80px; }
+  h1, h2, h3 { font-family: 'Bricolage Grotesque', 'Nunito Sans', system-ui, sans-serif; letter-spacing: -0.01em; }
   html { scrollbar-gutter: stable; }
 </style>
 
@@ -114,16 +114,16 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
     z-index: 50;
     height: var(--site-header-h);
     flex-shrink: 0;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(248, 233, 219, 0.94);
     backdrop-filter: saturate(1.4) blur(8px);
-    border-bottom: 1px solid #e4e8f0;
-    font-family: 'Montserrat', system-ui, sans-serif;
-    color: #082d3a;
+    border-bottom: 1px solid #eadccd;
+    font-family: 'Nunito Sans', system-ui, sans-serif;
+    color: #173d42;
     font-size: 14px;
     line-height: 1.25;
     letter-spacing: normal;
   }
-  .site-header :is(a, span, summary, button, li) { font-family: 'Montserrat', system-ui, sans-serif; line-height: 1.25; }
+  .site-header :is(a, span, summary, button, li) { font-family: 'Nunito Sans', system-ui, sans-serif; line-height: 1.25; }
   .sh-row {
     max-width: 1100px;
     height: 100%;
@@ -140,12 +140,12 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
     font-weight: 600;
     font-size: 15px;
     letter-spacing: 0.02em;
-    color: #082d3a;
+    color: #173d42;
     text-decoration: none;
     white-space: nowrap;
     margin-right: auto;
   }
-  .sh-brand-icon { width: 22px; height: 22px; flex-shrink: 0; }
+  .sh-brand-logo { height: 58px; width: auto; display: block; }
 
   .sh-nav { position: relative; flex: none; }
   .sh-nav ul { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
@@ -156,14 +156,14 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
     text-decoration: none;
     padding: 6px 10px;
     border-radius: 8px;
-    color: #5c6785;
+    color: #3f5559;
     white-space: nowrap;
     cursor: pointer;
   }
   .sh-nav a:hover,
-  .sh-nav summary:hover { color: #082d3a; background: #f4f6fa; }
+  .sh-nav summary:hover { color: #173d42; background: #f1d9c2; }
   .sh-nav span[aria-current='page'],
-  .sh-nav summary.current { color: #082d3a; font-weight: 600; }
+  .sh-nav summary.current { color: #173d42; font-weight: 600; }
   .sh-nav summary { list-style: none; }
   .sh-nav summary::-webkit-details-marker { display: none; }
 
@@ -179,16 +179,16 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
     flex-direction: column;
     align-items: stretch;
     background: #fff;
-    border: 1px solid #e4e8f0;
+    border: 1px solid #eadccd;
     border-radius: 12px;
-    box-shadow: 0 12px 30px -18px rgba(8, 45, 58, 0.35);
+    box-shadow: 0 12px 30px -18px rgba(23,61,66, 0.35);
   }
 
   .sh-menu { display: none; }
   .sh-menu > summary {
-    border: 1px solid #e4e8f0;
+    border: 1px solid #eadccd;
     font-weight: 600;
-    color: #082d3a;
+    color: #173d42;
   }
   .sh-menu .sh-group-label {
     padding: 8px 10px 2px;
@@ -196,30 +196,30 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #8b94ab;
+    color: #8a9b9d;
   }
 
   .sh-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
   .sh-lang {
     font-size: 13px;
     font-weight: 600;
-    color: #5c6785;
-    border: 1px solid #e4e8f0;
+    color: #3f5559;
+    border: 1px solid #eadccd;
     background: #fff;
     padding: 7px 14px;
     border-radius: 999px;
     text-decoration: none;
   }
-  .sh-lang:hover { border-color: #16b6c9; color: #082d3a; }
+  .sh-lang:hover { border-color: #f26b2b; color: #173d42; }
   .sh-cta {
     font-family: inherit;
     font-size: 13px;
     font-weight: 600;
     color: #fff;
-    background: #082d3a;
+    background: #173d42;
     border: none;
     padding: 10px 18px;
-    border-radius: 10px;
+    border-radius: 999px;
     cursor: pointer;
   }
   .sh-cta:hover { opacity: 0.9; }
@@ -239,13 +239,13 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
       min-width: 200px;
       padding: 8px;
       background: #fff;
-      border: 1px solid #e4e8f0;
+      border: 1px solid #eadccd;
       border-radius: 12px;
-      box-shadow: 0 12px 30px -18px rgba(8, 45, 58, 0.35);
+      box-shadow: 0 12px 30px -18px rgba(23,61,66, 0.35);
     }
   }
   @media (max-width: 560px) {
     .sh-row { padding: 0 16px; gap: 0.5rem; }
-    .sh-brand { font-size: 14px; }
+    .sh-brand-logo { height: 48px; }
   }
 </style>

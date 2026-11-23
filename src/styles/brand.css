@@ -1,11 +1,12 @@
-/* Tokens de marca VeloCityLab — usados por BaseTailwind.astro. */
+/* Tokens de marca Trinautta Labs — usados por BaseTailwind.astro. */
 :root {
-  --vcl-petroleo: #082D3A;
-  --vcl-turquesa: #16B6C9;
-  --vcl-cian: #7DE3FF;
-  --vcl-dorado: #D4AF37;
-  --vcl-navy: #0A1E28;
+  --tri-petroleo: #173D42;
+  --tri-naranja: #F26B2B;
+  --tri-amarillo: #FFB347;
+  --tri-turquesa: #2AAE9B;
+  --tri-violeta: #8B7CF6;
+  --tri-crema: #F8E9DB;
 
-  --vcl-font-head: 'Montserrat', system-ui, sans-serif;
-  --vcl-font-body: 'Montserrat', system-ui, sans-serif;
+  --vcl-font-head: 'Bricolage Grotesque', system-ui, sans-serif;
+  --vcl-font-body: 'Nunito Sans', system-ui, sans-serif;
 }

@@ -81,7 +81,7 @@ const labels = t[lang];
   data-lang={lang}
 >
   <!-- Modal Content -->
-  <div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+  <div class="relative bg-[#FFF7EE] dark:bg-[#FFF7EE] border-2 border-[#173D42] rounded-3xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
     
     <!-- Close Button (always visible) -->
     <button 
@@ -223,7 +223,7 @@ const labels = t[lang];
         <button
           type="submit"
           id="submitContactForm"
-          class="w-full px-4 py-3 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="w-full px-4 py-3 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <svg id="sendIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
@@ -269,7 +269,7 @@ const labels = t[lang];
       <p class="text-slate-500 dark:text-slate-400 text-sm mb-5">{labels.errorDetail}</p>
       <button
         id="retryContactForm"
-        class="px-5 py-2.5 rounded-lg bg-blue-600 text-white font-medium hover:bg-blue-700 transition"
+        class="px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition"
       >
         {labels.tryAgain}
       </button>

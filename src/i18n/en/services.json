@@ -1,11 +1,11 @@
 {
-  "title": "Professional Services",
-  "subtitle": "Consulting · Development · AI",
-  "description": "What we can do for your company",
-  "sectionSubtitle": "From requirements to production, with a focus on data and measurable results.",
+  "title": "Services",
+  "subtitle": "Software · Consulting · AI · Training",
+  "description": "Things we know how to do (and love doing)",
+  "sectionSubtitle": "We don't use technology because it's trendy, but because it can solve something concrete.",
   "seo": {
-    "title": "Services | VeloCityLab",
-    "description": "AI and automation studio in Córdoba, Argentina: technical consulting, full-stack development, applied AI and training."
+    "title": "Services | Trinautta Labs",
+    "description": "Trinautta Labs: an end-to-end technology company for software, consulting, artificial intelligence, training and in-house products. Technology with ingenuity."
   },
   "nav": {
     "portfolio": "Portfolio",
@@ -13,20 +13,19 @@
     "disertaciones": "Talks"
   },
   "hero": {
-    "badge": "AI & automation studio",
-    "headlinePrefix": "Your team loses hours on manual processes.",
+    "badge": "Tech startup in the making",
+    "headlinePrefix": "Technology with ingenuity.",
     "rotate": [
-      "We automate them.",
-      "We document them for approval.",
-      "We take them to production with AI.",
-      "We train your team in workshops."
+      "Ideas that take off.",
+      "Solutions that work.",
+      "First, the problem."
     ],
-    "subheadline": "We are a software studio specialized in AI and automation. We gather your requirements, document them for approval, build them and leave them working. We also give talks and workshops on applied AI.",
+    "subheadline": "We are a small, creative and friendly team. We build software, integrate AI, offer consulting and create our own products to solve concrete problems.",
     "ctaPrimary": "Let's talk, no strings attached",
-    "ctaSecondary": "View portfolio"
+    "ctaSecondary": "What we do"
   },
-  "ctaTitle": "Shall we talk about your project?",
-  "ctaDescription": "The initial conversation is free. The technical analysis is part of the work.",
+  "ctaTitle": "Got an idea ready for takeoff?",
+  "ctaDescription": "Tell us what you want to solve. The first chat is free and informal.",
   "groups": [
     {
       "id": "consultoria",
@@ -42,54 +41,96 @@
     }
   ],
   "speaking": {
-    "title": "Talks & workshops",
-    "text": "We give talks and workshops on applied AI and automation, always grounded in real projects, not theory.",
-    "credential": "Mauricio teaches across 3 tech programs · 5 of 20 students landed Jr Dev jobs in the last cohort",
-    "cta": "I want Mauricio at my event",
+    "title": "Learning by doing",
+    "text": "We also give training, talks and workshops: didactic, stimulating and always with practical examples.",
+    "credential": "Talks, classes and workshops on applied AI, automation and development.",
+    "cta": "I want a training",
     "seeTalks": "See the talks"
   },
   "services": [
     {
       "icon": "fas fa-search",
-      "title": "Analysis & requirements",
-      "description": "Stakeholder requirements gathering, technical specs and modeling (UML, ERD, DFD). We understand the problem before writing code.",
+      "title": "Consulting & diagnosis",
+      "description": "We understand your problem before proposing anything. We define scope, timelines and limits honestly.",
       "color": "blue-600",
       "group": "consultoria"
     },
     {
       "icon": "fas fa-clipboard-check",
-      "title": "Approval documentation",
-      "description": "System documentation for audits and compliance: CMMI, SSN regulations, data models. We leave it ready for approval.",
+      "title": "Documentation & quality",
+      "description": "Specifications and tests proportionate to the project, so everything is clear and verifiable.",
       "color": "blue-600",
       "group": "consultoria"
     },
     {
       "icon": "fas fa-code",
-      "title": "Full-stack development",
-      "description": ".NET Core, Angular, Node and Python apps. Microservices, DDD and CQRS, in real production.",
+      "title": "Software development",
+      "description": "Custom web apps and systems, built with care and followed up after delivery.",
       "color": "slate-900",
       "group": "desarrollo"
     },
     {
       "icon": "fas fa-brain",
-      "title": "Applied AI",
-      "description": "We take AI from idea to production: biometrics with AWS Rekognition, RAG with LangChain and predictive models in Python.",
+      "title": "Down-to-earth AI",
+      "description": "We use it when it adds value, not for fashion: we test it and explain what it can and cannot do.",
       "color": "purple-600",
       "group": "desarrollo"
     },
     {
       "icon": "fas fa-cogs",
-      "title": "Process automation",
-      "description": "We turn manual tasks into systems with verifiable metrics: 4h → 30min, -75% errors, +60% efficiency.",
+      "title": "Automation & in-house products",
+      "description": "We turn repetitive tasks into systems that work and build our own products (on the way).",
       "color": "emerald-600",
       "group": "desarrollo"
     },
     {
       "icon": "fas fa-chalkboard-teacher",
-      "title": "Talks, classes & workshops",
-      "description": "Talks and workshops on applied AI and automation grounded in real projects, not theory. Mauricio teaches across 3 tech programs.",
+      "title": "Training & workshops",
+      "description": "Hands-on training for teams and events: you learn by doing, on real problems.",
       "color": "orange-600",
       "group": "capacitacion"
     }
-  ]
+  ],
+  "servicesEyebrow": "What we do",
+  "values": {
+    "eyebrow": "Our values",
+    "title": "Informal, but we never improvise",
+    "subtitle": "We can be fun without being childish, and ambitious without pretending to be something we're not yet.",
+    "items": [
+      {
+        "title": "Responsibility & commitment",
+        "text": "Trust is built by delivering what we promise. We listen, get involved and stand behind our work."
+      },
+      {
+        "title": "Quality & technical excellence",
+        "text": "We like doing things right and understanding why we do them that way. Creativity explores; quality demands reliable results."
+      },
+      {
+        "title": "Growth & ambition",
+        "text": "We want to build a company that can sustain itself, evolve and create opportunities, building our own products."
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "How we work",
+    "title": "No detours: you know what happens at every step",
+    "items": [
+      {
+        "title": "We talk",
+        "text": "Tell us your idea or problem. We listen, ask questions and honestly tell you whether we can help."
+      },
+      {
+        "title": "We propose",
+        "text": "We put together a clear proposal with scope, timelines and limits. First we understand the problem; then we choose the technology."
+      },
+      {
+        "title": "We build together",
+        "text": "We prototype, validate and improve with you, and stay by your side after delivery."
+      }
+    ]
+  },
+  "starting": {
+    "title": "We're just starting out, with a lot left to build",
+    "text": "We don't pretend to know everything or look like a big corporation. We want to grow by doing things right, learning from every project and turning good ideas into solutions that work."
+  }
 }

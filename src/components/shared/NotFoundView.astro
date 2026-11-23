@@ -7,9 +7,8 @@ const resolveUrl = (url: string) => url.startsWith('/') ? `${b}${url.slice(1)}` 
 
 const links = [
   { label: 'Servicios', url: '/es/servicios/' },
-  { label: 'Portfolio', url: '/es/portfolio/' },
-  { label: 'Disertaciones', url: '/es/disertaciones/' },
-  { label: 'Velocity', url: '/es/velocity/' },
+  { label: 'Quiénes somos', url: '/es/nosotros/' },
+  { label: 'Laboratorio', url: '/es/laboratorio/' },
 ];
 ---
 
@@ -18,11 +17,11 @@ const links = [
 
     <!-- Left: Clusters -->
     <section class="home-clusters md:w-1/2 px-6 sm:px-10 py-8 md:py-10 overflow-y-auto">
-      <nav aria-label="Secciones principales" class="border-t border-[#e4e8f0]">
-        <ul class="divide-y divide-[#e4e8f0]">
+      <nav aria-label="Secciones principales" class="border-t border-[#eadccd]">
+        <ul class="divide-y divide-[#eadccd]">
           {links.map((link) => (
             <li class="py-3">
-              <a href={resolveUrl(link.url)} class="text-[15px] font-medium text-vcl-petroleo hover:text-vcl-turquesa transition-colors">{link.label} →</a>
+              <a href={resolveUrl(link.url)} class="text-[15px] font-medium text-vcl-petroleo hover:text-[#A63F13] transition-colors">{link.label} →</a>
             </li>
           ))}
         </ul>
@@ -30,32 +29,33 @@ const links = [
     </section>
 
     <!-- Divider -->
-    <div class="hidden md:block w-px bg-[#e4e8f0]"></div>
+    <div class="hidden md:block w-px bg-[#eadccd]"></div>
 
     <!-- Right: 404 message -->
     <section class="home-greeting md:w-1/2 px-6 sm:px-10 py-8 md:py-10 flex items-center justify-center">
       <div class="text-center space-y-6 max-w-md">
-        <div class="text-7xl sm:text-8xl font-bold text-[#1e40af] leading-none select-none tracking-tight">
+        <img src="/isotipo-trinautta.png" alt="" class="mx-auto w-36" />
+        <div class="text-7xl sm:text-8xl font-extrabold text-[#173d42] leading-none select-none tracking-tight" style="font-family:'Bricolage Grotesque',sans-serif">
           404
         </div>
         <div class="space-y-2">
-          <h1 class="text-2xl sm:text-3xl font-semibold text-[#141a2e]">
-            Página no encontrada
+          <h1 class="text-2xl sm:text-3xl font-semibold text-[#173d42]">
+            Uy, el cohete se perdió
           </h1>
-          <p class="text-base text-[#5c6785]">
-            El contenido que buscás no está acá o cambió de lugar.
+          <p class="text-base text-[#3f5559]">
+            Esta página no existe o cambió de lugar. Volvamos a la base.
           </p>
         </div>
         <div class="flex flex-wrap justify-center gap-3 pt-2">
           <a
             href="/"
-            class="px-6 py-3 rounded-lg bg-[#1e40af] text-white text-sm font-semibold shadow-sm hover:bg-[#1d4ed8] transition-colors"
+            class="px-6 py-3 rounded-full bg-[#173d42] text-white text-sm font-semibold shadow-sm hover:bg-[#0f2d31] transition-colors"
           >
             ← Volver al inicio
           </a>
           <a
             href={resolveUrl('/es/servicios/')}
-            class="px-6 py-3 rounded-lg bg-white text-[#1e40af] border border-[#c7d4f0] text-sm font-semibold hover:bg-[#eef2ff] transition-colors"
+            class="px-6 py-3 rounded-full bg-transparent text-[#173d42] border-2 border-[#173d42] text-sm font-semibold hover:bg-[#fdf3e7] transition-colors"
           >
             Servicios
           </a>

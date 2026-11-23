@@ -1,11 +1,11 @@
 {
-  "title": "Servicios Profesionales",
-  "subtitle": "Consultoría · Desarrollo · IA",
-  "description": "Lo que podemos hacer por tu empresa",
-  "sectionSubtitle": "Del relevamiento a la puesta en producción, con foco en datos y resultados medibles.",
+  "title": "Servicios",
+  "subtitle": "Software · Consultoría · IA · Capacitación",
+  "description": "Cosas que sabemos hacer (y nos encanta hacer)",
+  "sectionSubtitle": "No usamos tecnología porque esté de moda, sino porque puede resolver algo concreto.",
   "seo": {
-    "title": "Servicios | VeloCityLab",
-    "description": "Estudio de IA y automatización en Córdoba, Argentina: consultoría técnica, desarrollo full-stack, IA aplicada y capacitación."
+    "title": "Servicios | Trinautta Labs",
+    "description": "Trinautta Labs: empresa tecnológica integral de software, consultoría, inteligencia artificial, capacitación y productos propios. Tecnología con ingenio."
   },
   "nav": {
     "portfolio": "Portfolio",
@@ -13,20 +13,19 @@
     "disertaciones": "Disertaciones"
   },
   "hero": {
-    "badge": "Estudio de IA y automatización",
-    "headlinePrefix": "Tu equipo pierde horas en procesos manuales.",
+    "badge": "Startup tecnológica en formación",
+    "headlinePrefix": "Tecnología con ingenio.",
     "rotate": [
-      "Los automatizamos.",
-      "Los documentamos para aprobarlos.",
-      "Los llevamos a producción con IA.",
-      "Capacitamos a tu equipo en workshops."
+      "Ideas que despegan.",
+      "Soluciones que funcionan.",
+      "Primero, el problema."
     ],
-    "subheadline": "Somos un estudio de software especializado en IA y automatización. Relevamos tu problema, lo documentamos para que se apruebe, lo desarrollamos y lo dejamos funcionando. También damos charlas y workshops de IA aplicada.",
+    "subheadline": "Somos un equipo chico, creativo y cercano. Hacemos software, integramos IA, damos consultoría y creamos productos propios para resolver problemas concretos.",
     "ctaPrimary": "Conversemos sin compromiso",
-    "ctaSecondary": "Ver portfolio"
+    "ctaSecondary": "Qué hacemos"
   },
-  "ctaTitle": "¿Hablamos de tu proyecto?",
-  "ctaDescription": "La conversación inicial es sin cargo. El análisis técnico es parte del trabajo.",
+  "ctaTitle": "¿Tenés una idea para despegar?",
+  "ctaDescription": "Contanos qué querés resolver. La primera charla es sin cargo y sin formalidades.",
   "groups": [
     {
       "id": "consultoria",
@@ -42,54 +41,96 @@
     }
   ],
   "speaking": {
-    "title": "Charlas y workshops",
-    "text": "Damos charlas y workshops sobre IA aplicada y automatización, siempre anclados en proyectos reales, no en teoría.",
-    "credential": "Mauricio es docente en 3 carreras de tecnología · 5 de 20 alumnos consiguieron empleo como Jr Dev en el último ciclo",
-    "cta": "Quiero a Mauricio en mi evento",
+    "title": "Aprender haciendo",
+    "text": "También damos capacitaciones, charlas y workshops: didácticos, estimulantes y siempre con ejemplos prácticos.",
+    "credential": "Charlas, clases y talleres de IA aplicada, automatización y desarrollo.",
+    "cta": "Quiero una capacitación",
     "seeTalks": "Ver las disertaciones"
   },
   "services": [
     {
       "icon": "fas fa-search",
-      "title": "Análisis y relevamiento",
-      "description": "Relevamiento con stakeholders, especificaciones técnicas y modelado (UML, DER, DFD). Entendemos el problema antes de escribir código.",
+      "title": "Consultoría y diagnóstico",
+      "description": "Entendemos tu problema antes de proponer nada. Definimos alcance, plazos y límites de forma honesta.",
       "color": "blue-600",
       "group": "consultoria"
     },
     {
       "icon": "fas fa-clipboard-check",
-      "title": "Documentación para aprobación",
-      "description": "Documentación de sistemas para auditorías y cumplimiento: CMMI, normativa SSN, modelos de datos. La dejamos lista para aprobar.",
+      "title": "Documentación y calidad",
+      "description": "Especificaciones y pruebas proporcionadas al proyecto, para que todo sea claro y verificable.",
       "color": "blue-600",
       "group": "consultoria"
     },
     {
       "icon": "fas fa-code",
-      "title": "Desarrollo full-stack",
-      "description": "Aplicaciones .NET Core, Angular, Node y Python. Microservicios, DDD y CQRS, en producción real.",
+      "title": "Desarrollo de software",
+      "description": "Aplicaciones web y sistemas a medida, hechos con cuidado y con seguimiento después de la entrega.",
       "color": "slate-900",
       "group": "desarrollo"
     },
     {
       "icon": "fas fa-brain",
-      "title": "IA aplicada",
-      "description": "Llevamos IA de la idea a producción: biometría con AWS Rekognition, RAG con LangChain y modelos predictivos en Python.",
+      "title": "IA con los pies en la tierra",
+      "description": "La usamos cuando aporta valor, no por moda: la probamos y te explicamos qué puede y qué no puede hacer.",
       "color": "purple-600",
       "group": "desarrollo"
     },
     {
       "icon": "fas fa-cogs",
-      "title": "Automatización de procesos",
-      "description": "Convertimos tareas manuales en sistemas con métricas verificables: 4h → 30min, -75% de errores, +60% de eficiencia.",
+      "title": "Automatización y productos propios",
+      "description": "Convertimos tareas repetitivas en sistemas que funcionan y desarrollamos productos propios (en camino).",
       "color": "emerald-600",
       "group": "desarrollo"
     },
     {
       "icon": "fas fa-chalkboard-teacher",
-      "title": "Disertaciones, charlas, clases y workshops",
-      "description": "Charlas y workshops de IA aplicada y automatización anclados en proyectos reales, no en teoría. Mauricio es docente en 3 carreras de tecnología.",
+      "title": "Capacitación y workshops",
+      "description": "Formación práctica para equipos y eventos: aprendés haciendo, sobre problemas reales.",
       "color": "orange-600",
       "group": "capacitacion"
     }
-  ]
+  ],
+  "servicesEyebrow": "Qué hacemos",
+  "values": {
+    "eyebrow": "Nuestros valores",
+    "title": "Informales, pero no improvisamos",
+    "subtitle": "Podemos ser divertidos sin ser infantiles, y ambiciosos sin aparentar algo que todavía no somos.",
+    "items": [
+      {
+        "title": "Responsabilidad y compromiso",
+        "text": "La confianza se construye cumpliendo lo prometido. Escuchamos, nos involucramos y respondemos por nuestro trabajo."
+      },
+      {
+        "title": "Calidad y excelencia técnica",
+        "text": "Nos gusta hacer las cosas bien y entender por qué las hacemos así. La creatividad explora; la calidad exige resultados confiables."
+      },
+      {
+        "title": "Crecimiento y ambición",
+        "text": "Queremos construir una empresa que pueda sostenerse, evolucionar y generar oportunidades, creando productos propios."
+      }
+    ]
+  },
+  "steps": {
+    "eyebrow": "Cómo trabajamos",
+    "title": "Sin vueltas: sabés qué pasa en cada paso",
+    "items": [
+      {
+        "title": "Conversamos",
+        "text": "Nos contás tu idea o problema. Escuchamos, preguntamos y te decimos con honestidad si podemos ayudarte."
+      },
+      {
+        "title": "Proponemos",
+        "text": "Armamos una propuesta clara con alcance, plazos y límites. Primero entendemos el problema; después elegimos la tecnología."
+      },
+      {
+        "title": "Construimos juntos",
+        "text": "Prototipamos, validamos y mejoramos con vos, y te acompañamos después de la entrega."
+      }
+    ]
+  },
+  "starting": {
+    "title": "Estamos empezando, y tenemos mucho por construir",
+    "text": "No pretendemos saberlo todo ni parecer una gran corporación. Queremos crecer haciendo las cosas bien, aprendiendo de cada proyecto y convirtiendo buenas ideas en soluciones que funcionen."
+  }
 }

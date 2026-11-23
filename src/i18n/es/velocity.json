@@ -1,53 +1,58 @@
 {
   "meta": {
-    "title": "Quiénes somos | VeloCityLab",
-    "description": "VeloCityLab es el estudio de Mauricio González y Fernanda: software, IA aplicada y automatización de procesos."
+    "title": "Quiénes somos | Trinautta Labs",
+    "description": "Trinautta Labs es una empresa tecnológica integral: software, consultoría, inteligencia artificial, capacitación y productos propios."
   },
   "about": {
     "eyebrow": "Quiénes somos",
-    "title": "Tecnología, estrategia y resultados",
+    "title": "Tecnología con ingenio",
     "paragraphs": [
-      "VeloCityLab es el estudio de Mauricio González y Fernanda.",
-      "Nuestro trabajo es software, inteligencia artificial aplicada y automatización de procesos."
+      "Somos Trinautta Labs, una empresa tecnológica en formación que nace de las ganas de crear, aprender y transformar problemas en soluciones.",
+      "Nos gusta entender cómo funcionan las cosas, experimentar con nuevas tecnologías y encontrar maneras inteligentes de hacerlas más simples, útiles y accesibles.",
+      "Queremos desarrollar software, integrar inteligencia artificial, brindar consultoría, compartir conocimientos y crear productos propios, no porque esté de moda, sino porque puede resolver necesidades concretas."
     ]
   },
   "people": {
-    "eyebrow": "El equipo",
+    "eyebrow": "Cómo nos gustaría que nos vean",
     "members": [
       {
-        "role": "Software Engineer · IA y automatización",
-        "name": "Mauricio González"
+        "role": "Cercanos",
+        "name": "Un equipo con el que es fácil conversar y compartir una idea, sin formalidades innecesarias."
       },
       {
-        "role": "Analista",
-        "name": "Fernanda"
+        "role": "Resolutivos",
+        "name": "Escuchamos, entendemos el problema, proponemos alternativas y lo resolvemos."
+      },
+      {
+        "role": "Con rigor",
+        "name": "Informales sin ser irresponsables: la calidad técnica está en el trabajo."
       }
     ]
   },
   "results": {
-    "eyebrow": "Casos con resultado",
-    "yearsLabel": "Mauricio suma {years}+ años de experiencia profesional",
+    "eyebrow": "Lo que sentimos",
+    "yearsLabel": "Tres emociones guían cómo trabajamos.",
     "cases": [
       {
-        "who": "Coca-Cola Embonor",
-        "metric": "-75%",
-        "what": "Integración contable con SAP"
+        "who": "Entusiasmo",
+        "metric": "✦",
+        "what": "Ganas de crear, descubrir y hacer que las cosas sucedan."
       },
       {
-        "who": "Agencia de Sistemas de Información",
-        "metric": "4h → 30min",
-        "what": "Automatización de liquidaciones"
+        "who": "Orgullo",
+        "metric": "✦",
+        "what": "Cada solución tiene que funcionar y aportar valor, para nosotros y para quien la usa."
       },
       {
-        "who": "ISA CTEEP",
-        "metric": "+60%",
-        "what": "Auditorías con análisis de datos"
+        "who": "Tranquilidad",
+        "metric": "✦",
+        "what": "Comunicación relajada, pero con organización y compromiso."
       }
     ]
   },
   "stack": {
-    "eyebrow": "Stack",
-    "text": "Aplicaciones .NET Core, Angular, Node y Python. Microservicios, DDD y CQRS, en producción real."
+    "eyebrow": "Estamos empezando",
+    "text": "Queremos crecer haciendo las cosas bien, aprendiendo de la experiencia y convirtiendo buenas ideas en soluciones que funcionen."
   },
   "cta": {
     "title": "¿Hablamos de tu proyecto?",

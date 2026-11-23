@@ -3,9 +3,9 @@ import tailwind from "@astrojs/tailwind";
 import sitemap from "@astrojs/sitemap";
 import domainRoutes from "./src/integrations/domain-routes.mjs";
 
-// Sitio de la empresa (velocitylab.com.ar). Datos propios en la base: site = 'velocity'.
+// Sitio de la empresa (trinautta.com). Datos propios en la base: site = 'velocity'.
 export default defineConfig({
-  site: "https://velocitylab.com.ar/",
+  site: "https://trinautta.com/",
   base: "/",
   trailingSlash: "ignore",
   output: "static",

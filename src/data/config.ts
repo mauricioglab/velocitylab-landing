@@ -1,5 +1,5 @@
 /**
- * Constantes globales del sitio de la empresa (VeloCityLab).
+ * Constantes globales del sitio de la empresa (Trinautta Labs).
  */
 
 export const SITE_CONFIG = {

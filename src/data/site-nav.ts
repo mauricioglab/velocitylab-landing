@@ -1,5 +1,3 @@
-import { AUTHOR_SITE_URL } from './site';
-
 export type Lang = 'es' | 'en';
 
 export interface NavLink {
@@ -23,13 +21,11 @@ const t = (lang: Lang, es: string, en: string) => (lang === 'es' ? es : en);
 // solo cambia cuál está marcado como actual.
 export function getSiteNav(lang: Lang = 'es'): SiteNav {
   return {
-    brand: { name: 'VeloCityLab', icon: '/logo-vl-icon.svg', href: '/' },
+    brand: { name: 'Trinautta Labs', icon: '/logo-trinautta.png', href: '/' },
     items: [
       { id: 'servicios', label: t(lang, 'Servicios', 'Services'), href: `/${lang}/servicios/` },
-      { id: 'velocity', label: t(lang, 'Quiénes somos', 'About us'), href: `/${lang}/velocity/` },
-      { id: 'portfolio', label: 'Portfolio', href: `/${lang}/portfolio/` },
-      { id: 'disertaciones', label: t(lang, 'Disertaciones', 'Talks'), href: `/${lang}/disertaciones/` },
-      { id: 'autor', label: 'Mauricio González', href: `${AUTHOR_SITE_URL}/`, external: true },
+      { id: 'nosotros', label: t(lang, 'Quiénes somos', 'About us'), href: `/${lang}/nosotros/` },
+      { id: 'laboratorio', label: t(lang, 'Laboratorio', 'Lab'), href: `/${lang}/laboratorio/` },
     ],
     contact: { label: t(lang, 'Conversemos', "Let's talk"), kind: 'button' },
     langSwitch: true,

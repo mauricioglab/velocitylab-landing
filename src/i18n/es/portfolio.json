@@ -2,19 +2,19 @@
   "projectsLabel": "Proyectos",
   "company": {
     "seo": {
-      "title": "Portfolio | VeloCityLab",
-      "description": "Proyectos de desarrollo, IA aplicada y automatización de procesos del equipo de VeloCityLab."
+      "title": "Portfolio | Trinautta Labs",
+      "description": "Proyectos de desarrollo, IA aplicada y automatización de procesos de Trinautta Labs."
     },
     "badges": [
-      "Mauricio: {years}+ años de experiencia",
-      "IA en producción (RENAPER/AWS Rekognition)",
-      "Docencia en Ciencia de Datos e IA"
+      "Software, IA y consultoría",
+      "Soluciones que funcionan",
+      "Tecnología con ingenio"
     ],
-    "headlineMain": "Estudio de software ·",
-    "headlineAccent": "IA & Automatización",
-    "subheadline": "Combinamos desarrollo full-stack (.NET Core, Angular) con IA aplicada. El equipo suma experiencia real llevando soluciones de IA a producción a escala gubernamental/enterprise, y construyendo y validando modelos predictivos con Python.",
+    "headlineMain": "Tecnología con ingenio ·",
+    "headlineAccent": "Software & IA",
+    "subheadline": "Software, consultoría e inteligencia artificial aplicada. Estos son proyectos reales de nuestro equipo, con sus resultados y también sus límites.",
     "projectsNote": null,
-    "ctaTitle": "¿Buscás un equipo que combine desarrollo e IA?",
+    "ctaTitle": "¿Tenés una idea o un problema para resolver?",
     "ctaDescription": "Hablemos de tu proyecto."
   }
 }

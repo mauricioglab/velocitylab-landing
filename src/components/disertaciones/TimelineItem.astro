@@ -63,16 +63,16 @@ const date = formatEventDate(disertacion.eventDate, lang);
 
 <style>
   :global(:root) {
-    --accent: #16b6c9;
-    --accent-deep: #082d3a;
-    --accent-soft: #e6fafc;
-    --ink: #082d3a;
-    --muted: #5c6785;
-    --faint: #8b94ab;
-    --line: #e4e8f0;
-    --panel: #f4f6fa;
-    --font-head: 'Montserrat', system-ui, sans-serif;
-    --font-body: 'Montserrat', system-ui, sans-serif;
+    --accent: #f26b2b;
+    --accent-deep: #173d42;
+    --accent-soft: #fdeedd;
+    --ink: #173d42;
+    --muted: #5b6f72;
+    --faint: #8a9b9d;
+    --line: #eadccd;
+    --panel: #fbf3ea;
+    --font-head: 'Bricolage Grotesque', system-ui, sans-serif;
+    --font-body: 'Nunito Sans', system-ui, sans-serif;
   }
 
   .tl-item {
@@ -96,9 +96,9 @@ const date = formatEventDate(disertacion.eventDate, lang);
     position: absolute; left: 50%; top: 0; z-index: 2;
     transform: translateX(-50%);
     width: 46px; height: 46px; border-radius: 50%;
-    background: #d4af37; color: #082d3a;
+    background: #ffb347; color: #173d42;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 20px -8px rgba(8,45,58,.5);
+    box-shadow: 0 8px 20px -8px rgba(23,61,66,.5);
     border: 3px solid var(--panel);
   }
   .tl-year {
@@ -114,8 +114,8 @@ const date = formatEventDate(disertacion.eventDate, lang);
   .tl-item:nth-child(even) .tl-card { grid-column: 1; }
   .tl-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 24px 48px -28px rgba(22,182,201,.3);
-    border-color: #a6e9f1;
+    box-shadow: 0 24px 48px -28px rgba(242,107,43,.3);
+    border-color: #ffd6b3;
   }
 
   /* Fotos inclinadas, tipo álbum */
@@ -124,14 +124,14 @@ const date = formatEventDate(disertacion.eventDate, lang);
     margin: -46px 0 22px; padding: 0 6px;
   }
   .tl-photo {
-    border-radius: 10px; border: 1px solid #fff; box-shadow: 0 14px 30px -18px rgba(20,26,46,.5);
+    border-radius: 10px; border: 1px solid #fff; box-shadow: 0 14px 30px -18px rgba(23,61,66,.5);
     transition: transform .35s cubic-bezier(.2,.7,.3,1.2), box-shadow .35s ease;
     will-change: transform;
   }
   .tl-photo.main { width: 58%; aspect-ratio: 16/9; object-fit: cover; transform: rotate(-3deg); }
   .tl-photo.cert { width: 38%; object-fit: cover; transform: rotate(3.5deg) translateY(8px); z-index: 1; }
   .tl-photo.slide { width: 32%; aspect-ratio: 16/9; object-fit: cover; transform: rotate(-5deg) translateY(-2px); }
-  .tl-card:hover .tl-photo { box-shadow: 0 22px 44px -20px rgba(20,26,46,.55); z-index: 2; }
+  .tl-card:hover .tl-photo { box-shadow: 0 22px 44px -20px rgba(23,61,66,.55); z-index: 2; }
   .tl-card:hover .tl-photo.main { transform: rotate(-3deg) scale(1.07); }
   .tl-card:hover .tl-photo.cert { transform: rotate(3.5deg) translateY(8px) scale(1.07); }
   .tl-card:hover .tl-photo.slide { transform: rotate(-5deg) translateY(-2px) scale(1.07); }
