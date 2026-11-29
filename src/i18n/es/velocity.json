@@ -1,58 +1,32 @@
 {
   "meta": {
     "title": "Quiénes somos | Trinautta Labs",
-    "description": "Trinautta Labs es una empresa tecnológica integral: software, consultoría, inteligencia artificial, capacitación y productos propios."
+    "description": "Trinautta Labs desarrolla software, integra inteligencia artificial y brinda consultoría y capacitación a empresas."
   },
   "about": {
     "eyebrow": "Quiénes somos",
     "title": "Tecnología con ingenio",
     "paragraphs": [
-      "Somos Trinautta Labs, una empresa tecnológica en formación que nace de las ganas de crear, aprender y transformar problemas en soluciones.",
-      "Nos gusta entender cómo funcionan las cosas, experimentar con nuevas tecnologías y encontrar maneras inteligentes de hacerlas más simples, útiles y accesibles.",
-      "Queremos desarrollar software, integrar inteligencia artificial, brindar consultoría, compartir conocimientos y crear productos propios, no porque esté de moda, sino porque puede resolver necesidades concretas."
+      "Somos Trinautta Labs, una empresa tecnológica que ayuda a organizaciones a convertir problemas e ideas en soluciones útiles, bien construidas y pensadas para las personas.",
+      "Desarrollamos software, integramos inteligencia artificial, brindamos consultoría y capacitamos equipos. Usamos tecnología cuando aporta valor y resuelve una necesidad concreta."
     ]
   },
   "people": {
-    "eyebrow": "Cómo nos gustaría que nos vean",
+    "eyebrow": "Cómo trabajamos",
     "members": [
       {
-        "role": "Cercanos",
-        "name": "Un equipo con el que es fácil conversar y compartir una idea, sin formalidades innecesarias."
+        "role": "Escuchamos",
+        "name": "Primero entendemos tu problema; después elegimos la tecnología."
       },
       {
-        "role": "Resolutivos",
-        "name": "Escuchamos, entendemos el problema, proponemos alternativas y lo resolvemos."
+        "role": "Resolvemos",
+        "name": "Proponemos alternativas claras, con alcance, plazos y límites definidos."
       },
       {
-        "role": "Con rigor",
-        "name": "Informales sin ser irresponsables: la calidad técnica está en el trabajo."
+        "role": "Acompañamos",
+        "name": "Prototipamos, validamos y mejoramos con vos, también después de la entrega."
       }
     ]
-  },
-  "results": {
-    "eyebrow": "Lo que sentimos",
-    "yearsLabel": "Tres emociones guían cómo trabajamos.",
-    "cases": [
-      {
-        "who": "Entusiasmo",
-        "metric": "✦",
-        "what": "Ganas de crear, descubrir y hacer que las cosas sucedan."
-      },
-      {
-        "who": "Orgullo",
-        "metric": "✦",
-        "what": "Cada solución tiene que funcionar y aportar valor, para nosotros y para quien la usa."
-      },
-      {
-        "who": "Tranquilidad",
-        "metric": "✦",
-        "what": "Comunicación relajada, pero con organización y compromiso."
-      }
-    ]
-  },
-  "stack": {
-    "eyebrow": "Estamos empezando",
-    "text": "Queremos crecer haciendo las cosas bien, aprendiendo de la experiencia y convirtiendo buenas ideas en soluciones que funcionen."
   },
   "cta": {
     "title": "¿Hablamos de tu proyecto?",

@@ -1,11 +1,11 @@
 {
   "title": "Services",
   "subtitle": "Software · Consulting · AI · Training",
-  "description": "Things we know how to do (and love doing)",
-  "sectionSubtitle": "We don't use technology because it's trendy, but because it can solve something concrete.",
+  "description": "What we can do for your business",
+  "sectionSubtitle": "Technology applied to real needs: we start from your problem and explain the solution, scope and timelines.",
   "seo": {
     "title": "Services | Trinautta Labs",
-    "description": "Trinautta Labs: an end-to-end technology company for software, consulting, artificial intelligence, training and in-house products. Technology with ingenuity."
+    "description": "Trinautta Labs: software development, applied artificial intelligence, automation, consulting and training for companies."
   },
   "nav": {
     "portfolio": "Portfolio",
@@ -13,19 +13,19 @@
     "disertaciones": "Talks"
   },
   "hero": {
-    "badge": "Tech startup in the making",
+    "badge": "Software · AI · Consulting",
     "headlinePrefix": "Technology with ingenuity.",
     "rotate": [
       "Ideas that take off.",
       "Solutions that work.",
       "First, the problem."
     ],
-    "subheadline": "We are a small, creative and friendly team. We build software, integrate AI, offer consulting and create our own products to solve concrete problems.",
+    "subheadline": "We build software, integrate artificial intelligence and advise you to solve concrete problems in your business, with direct contact and verifiable results.",
     "ctaPrimary": "Let's talk, no strings attached",
     "ctaSecondary": "What we do"
   },
-  "ctaTitle": "Got an idea ready for takeoff?",
-  "ctaDescription": "Tell us what you want to solve. The first chat is free and informal.",
+  "ctaTitle": "Have a problem to solve?",
+  "ctaDescription": "Tell us what you need. The first conversation is free and with no commitment.",
   "groups": [
     {
       "id": "consultoria",
@@ -78,8 +78,8 @@
     },
     {
       "icon": "fas fa-cogs",
-      "title": "Automation & in-house products",
-      "description": "We turn repetitive tasks into systems that work and build our own products (on the way).",
+      "title": "Process automation",
+      "description": "We turn manual, repetitive tasks into systems that work, so your team saves time.",
       "color": "emerald-600",
       "group": "desarrollo"
     },
@@ -93,27 +93,27 @@
   ],
   "servicesEyebrow": "What we do",
   "values": {
-    "eyebrow": "Our values",
-    "title": "Informal, but we never improvise",
-    "subtitle": "We can be fun without being childish, and ambitious without pretending to be something we're not yet.",
+    "eyebrow": "Why choose us",
+    "title": "Working with us is simple",
+    "subtitle": "These are the three things you will notice from the first contact.",
     "items": [
       {
-        "title": "Responsibility & commitment",
-        "text": "Trust is built by delivering what we promise. We listen, get involved and stand behind our work."
+        "title": "We deliver what we promise",
+        "text": "Clear agreements, realistic timelines and follow-up. We stand behind our work."
       },
       {
-        "title": "Quality & technical excellence",
-        "text": "We like doing things right and understanding why we do them that way. Creativity explores; quality demands reliable results."
+        "title": "Technical quality",
+        "text": "Testing, good practices and simple solutions to complex problems. Reliable results."
       },
       {
-        "title": "Growth & ambition",
-        "text": "We want to build a company that can sustain itself, evolve and create opportunities, building our own products."
+        "title": "Direct contact",
+        "text": "You talk to the people doing the work, with no middlemen or detours. We explain everything in plain language."
       }
     ]
   },
   "steps": {
     "eyebrow": "How we work",
-    "title": "No detours: you know what happens at every step",
+    "title": "A clear process, step by step",
     "items": [
       {
         "title": "We talk",
@@ -128,9 +128,5 @@
         "text": "We prototype, validate and improve with you, and stay by your side after delivery."
       }
     ]
-  },
-  "starting": {
-    "title": "We're just starting out, with a lot left to build",
-    "text": "We don't pretend to know everything or look like a big corporation. We want to grow by doing things right, learning from every project and turning good ideas into solutions that work."
   }
 }

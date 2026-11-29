@@ -135,11 +135,6 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
     .step p { color: var(--muted); }
     .path { width: 100%; height: 60px; margin-bottom: 8px; }
 
-    /* Estamos empezando */
-    .start { background: #F1D9C2; border-radius: 40px; padding: 56px 48px; display: grid; grid-template-columns: 1.3fr .7fr; gap: 32px; align-items: center; position: relative; overflow: hidden; }
-    .start h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 800; }
-    .start p { margin-top: 14px; color: var(--ink); max-width: 560px; }
-    .start img { width: 100%; max-width: 220px; justify-self: center; transform: rotate(8deg); }
 
     /* Capacitación */
     .teach { border: 2px solid var(--ink); background: #E3F3EF; border-radius: 32px; padding: 44px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; }
@@ -159,11 +154,10 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
     .reveal.is-visible { opacity: 1; transform: none; }
 
     @media (max-width: 900px) {
-      .hero .wrap, .start { grid-template-columns: 1fr; }
+      .hero .wrap { grid-template-columns: 1fr; }
       .hero-art { max-width: 340px; order: -1; }
       .grid3, .vgrid, .steps { grid-template-columns: 1fr; }
       .path { display: none; }
-      .start { padding: 40px 28px; }
       .final .box { padding: 48px 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -267,19 +261,6 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
               <p>{s.text}</p>
             </div>
           ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Estamos empezando -->
-    <section class="sec" style="padding-top:0">
-      <div class="wrap">
-        <div class="start reveal">
-          <div>
-            <h2>{content.starting.title}</h2>
-            <p>{content.starting.text}</p>
-          </div>
-          <img src="/isotipo-trinautta.png" alt="" aria-hidden="true" />
         </div>
       </div>
     </section>

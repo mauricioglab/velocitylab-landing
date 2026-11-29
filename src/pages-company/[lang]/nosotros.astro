@@ -50,24 +50,6 @@ const tints = ['#FFB347', '#B9E6DF', '#D9D3FB'];
       </div>
     </div>
 
-    <div class="section">
-      <p class="eyebrow">{content.results.eyebrow}</p>
-      <p class="lead">{content.results.yearsLabel}</p>
-      <div class="cards">
-        {content.results.cases.map((c: { who: string; what: string }, i: number) => (
-          <div class="card" style={`--c:${['#FFD0B3', '#F8E9DB', '#B9E6DF'][i % 3]}`}>
-            <span class="k">{c.who}</span>
-            <span class="v">{c.what}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div class="note">
-      <p class="eyebrow">{content.stack.eyebrow}</p>
-      <p>{content.stack.text}</p>
-    </div>
-
     <div class="cta">
       <h2>{content.cta.title}</h2>
       <button type="button" data-contact-trigger>{content.cta.button}</button>

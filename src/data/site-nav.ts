@@ -25,7 +25,6 @@ export function getSiteNav(lang: Lang = 'es'): SiteNav {
     items: [
       { id: 'servicios', label: t(lang, 'Servicios', 'Services'), href: `/${lang}/servicios/` },
       { id: 'nosotros', label: t(lang, 'Quiénes somos', 'About us'), href: `/${lang}/nosotros/` },
-      { id: 'laboratorio', label: t(lang, 'Laboratorio', 'Lab'), href: `/${lang}/laboratorio/` },
     ],
     contact: { label: t(lang, 'Conversemos', "Let's talk"), kind: 'button' },
     langSwitch: true,

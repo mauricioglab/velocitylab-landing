@@ -1,58 +1,32 @@
 {
   "meta": {
     "title": "About us | Trinautta Labs",
-    "description": "Trinautta Labs is an end-to-end technology company: software, consulting, artificial intelligence, training and in-house products."
+    "description": "Trinautta Labs builds software, integrates artificial intelligence and provides consulting and training to companies."
   },
   "about": {
     "eyebrow": "About us",
     "title": "Technology with ingenuity",
     "paragraphs": [
-      "We are Trinautta Labs, a tech company in the making, born from the desire to create, learn and turn problems into solutions.",
-      "We like understanding how things work, experimenting with new technologies and finding smart ways to make them simpler, more useful and more accessible.",
-      "We want to build software, integrate artificial intelligence, offer consulting, share knowledge and create our own products, not because it is trendy, but because it can solve concrete needs."
+      "We are Trinautta Labs, a technology company that helps organizations turn problems and ideas into useful, well-built solutions designed for people.",
+      "We build software, integrate artificial intelligence, provide consulting and train teams. We use technology when it adds value and solves a concrete need."
     ]
   },
   "people": {
-    "eyebrow": "How we hope to be seen",
+    "eyebrow": "How we work",
     "members": [
       {
-        "role": "Friendly",
-        "name": "A team that is easy to talk to and share an idea with, without unnecessary formalities."
+        "role": "We listen",
+        "name": "First we understand your problem; then we choose the technology."
       },
       {
-        "role": "Resourceful",
-        "name": "We listen, understand the problem, propose alternatives and solve it."
+        "role": "We solve",
+        "name": "We propose clear alternatives, with defined scope, timelines and limits."
       },
       {
-        "role": "Rigorous",
-        "name": "Informal without being irresponsible: technical quality is in the work."
+        "role": "We support",
+        "name": "We prototype, validate and improve with you, also after delivery."
       }
     ]
-  },
-  "results": {
-    "eyebrow": "How we feel",
-    "yearsLabel": "Three emotions guide how we work.",
-    "cases": [
-      {
-        "who": "Enthusiasm",
-        "metric": "✦",
-        "what": "Eager to create, discover and make things happen."
-      },
-      {
-        "who": "Pride",
-        "metric": "✦",
-        "what": "Every solution must work and add value, for us and for whoever uses it."
-      },
-      {
-        "who": "Peace of mind",
-        "metric": "✦",
-        "what": "Relaxed communication, with organization and commitment."
-      }
-    ]
-  },
-  "stack": {
-    "eyebrow": "We're just starting",
-    "text": "We want to grow by doing things right, learning from experience and turning good ideas into solutions that work."
   },
   "cta": {
     "title": "Shall we talk about your project?",
