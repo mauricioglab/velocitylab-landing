@@ -1,5 +1,5 @@
 /**
- * Constantes globales del sitio de la empresa (Trinautta Labs).
+ * Constantes globales del sitio de la empresa (Fase Uno).
  */
 
 export const SITE_CONFIG = {

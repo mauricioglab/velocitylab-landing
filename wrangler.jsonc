@@ -1,7 +1,7 @@
 {
-  // Despliegue de trinautta.com en Cloudflare (Workers con assets estáticos).
+  // Despliegue de faseuno.com.ar en Cloudflare (Workers con assets estáticos).
   // El build es `npm run build` y se publica la carpeta dist/.
-  "name": "trinautta-landing",
+  "name": "faseuno-landing",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",

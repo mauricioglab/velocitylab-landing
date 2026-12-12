@@ -17,7 +17,7 @@ export default {
         'success': '#10b981',
         'warning': '#f59e0b',
         'error': '#ef4444',
-        // Paleta de marca Trinautta Labs (Servicios, Quiénes somos, Portfolio, Disertaciones).
+        // Paleta de marca Fase Uno (Servicios, Quiénes somos, Portfolio, Disertaciones).
         // Prefijo `vcl-` para no colisionar con las claves planas de arriba.
         'vcl-petroleo': '#173D42',
         'vcl-turquesa': '#F26B2B',
