@@ -2,6 +2,10 @@
   // Despliegue de faseuno.com.ar en Cloudflare (Workers con assets estáticos).
   // El build es `npm run build` y se publica la carpeta dist/.
   "name": "faseuno-landing",
+  "routes": [
+    { "pattern": "faseuno.com.ar", "custom_domain": true },
+    { "pattern": "www.faseuno.com.ar", "custom_domain": true }
+  ],
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
