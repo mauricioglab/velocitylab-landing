@@ -19,14 +19,14 @@ export default {
         'error': '#ef4444',
         // Paleta de marca Fase Uno (Servicios, Quiénes somos, Portfolio, Disertaciones).
         // Prefijo `vcl-` para no colisionar con las claves planas de arriba.
-        'vcl-petroleo': '#173D42',
-        'vcl-turquesa': '#F26B2B',
+        'vcl-petroleo': '#19545C',
+        'vcl-turquesa': '#FF8900',
         'vcl-cian': '#FFB347',
         'vcl-dorado': '#2AAE9B',
-        'vcl-navy': '#0F2D31',
+        'vcl-navy': '#123F45',
         // El modal de contacto usa blue/green de Tailwind: se remapean a la paleta de marca.
-        blue: { 50: '#FCF4EA', 100: '#FDEEDD', 200: '#FFD6B3', 400: '#FFB347', 500: '#F26B2B', 600: '#173D42', 700: '#0F2D31', 800: '#173D42', 900: '#173D42' },
-        green: { 50: '#EAF7F5', 100: '#D5F0EC', 200: '#B3E4DC', 400: '#2AAE9B', 500: '#2AAE9B', 600: '#1F7A6E', 800: '#173D42', 900: '#173D42' }
+        blue: { 50: '#FCF4EA', 100: '#FDEEDD', 200: '#FFD6B3', 400: '#FFB347', 500: '#FF8900', 600: '#19545C', 700: '#123F45', 800: '#19545C', 900: '#19545C' },
+        green: { 50: '#EAF7F5', 100: '#D5F0EC', 200: '#B3E4DC', 400: '#2AAE9B', 500: '#2AAE9B', 600: '#1F7A6E', 800: '#19545C', 900: '#19545C' }
       },
       fontFamily: {
         head: ["'Space Grotesk'", "'Inter'", 'system-ui', 'sans-serif'],

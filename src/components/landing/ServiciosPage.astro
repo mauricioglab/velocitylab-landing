@@ -33,10 +33,10 @@ const groups = content.groups.map((g: any) => ({
 // [fondo del círculo, trazo del ícono]: trazos en variantes oscuras accesibles del manual.
 const iconColorMap: Record<string, [string, string]> = {
   'blue-600': ['#FFD0B3', '#A63F13'],
-  'slate-900': ['#FFB347', '#173D42'],
+  'slate-900': ['#FFB347', '#19545C'],
   'purple-600': ['#D9D3FB', '#6A4CC8'],
   'emerald-600': ['#B9E6DF', '#0B766E'],
-  'orange-600': ['#F8E9DB', '#173D42'],
+  'orange-600': ['#F8E9DB', '#19545C'],
 };
 
 // Mailto del speaking (funnel separado del modal genérico)
@@ -59,7 +59,7 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
 
 <BaseTailwind title={content.seo.title} description={content.seo.description} lang={lang} current="servicios" altHref={altPath} canonical={canonical}>
   <style>
-    .sv { --crema: #F8E9DB; --crema-2: #FFF7EE; --ink: #173D42; --naranja: #F26B2B; --naranja-d: #A63F13; --amarillo: #FFB347; --turquesa: #2AAE9B; --turquesa-d: #0B766E; --violeta: #8B7CF6; --violeta-d: #6A4CC8; --muted: rgba(23,61,66,.78); --line: rgba(23,61,66,.12);
+    .sv { --crema: #F8E9DB; --crema-2: #FFF7EE; --ink: #19545C; --naranja: #FF8900; --naranja-d: #A63F13; --amarillo: #FFB347; --turquesa: #2AAE9B; --turquesa-d: #0B766E; --violeta: #8B7CF6; --violeta-d: #6A4CC8; --muted: rgba(25, 84, 92,.78); --line: rgba(25, 84, 92,.12);
       font-family: 'Nunito Sans', system-ui, sans-serif; color: var(--ink); line-height: 1.65; overflow-x: clip; }
     .sv h1, .sv h2, .sv h3 { font-family: 'Bricolage Grotesque', 'Nunito Sans', system-ui, sans-serif; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
     .sv p { margin: 0; }
@@ -87,8 +87,8 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
     .hero .actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
     .hero-art { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; }
     .hero-art .sun { position: absolute; inset: 8% 6% 6% 10%; border-radius: 50%; background: #FFD79A; }
-    .hero-art .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed rgba(23,61,66,.25); animation: spin 60s linear infinite; }
-    .hero-art img.rocket { position: absolute; left: 8%; top: 12%; width: 84%; height: auto; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 18px 0 rgba(23,61,66,.08)); }
+    .hero-art .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed rgba(25, 84, 92,.25); animation: spin 60s linear infinite; }
+    .hero-art img.rocket { position: absolute; left: 8%; top: 12%; width: 84%; height: auto; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 18px 0 rgba(25, 84, 92,.08)); }
     .deco { position: absolute; pointer-events: none; }
     .cloud { width: 120px; fill: #fff; opacity: .9; }
     .spark { fill: var(--amarillo); }
@@ -189,7 +189,7 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
         <div class="hero-art" aria-hidden="true">
           <div class="sun"></div>
           <div class="ring"></div>
-          <img class="rocket" src="/isotipo-trinautta.png" alt="" />
+          <img class="rocket" src="/isotipo-fase-uno.svg" alt="" />
           <svg class="deco cloud" style="left:-4%; top:62%" viewBox="0 0 120 60"><path d="M24 58a20 20 0 0 1-2-39.9A28 28 0 0 1 76 14a22 22 0 0 1 20 22 18 18 0 0 1-2 22z"/></svg>
           <svg class="deco cloud" style="right:-2%; top:8%; width:90px" viewBox="0 0 120 60"><path d="M24 58a20 20 0 0 1-2-39.9A28 28 0 0 1 76 14a22 22 0 0 1 20 22 18 18 0 0 1-2 22z"/></svg>
           <svg class="deco spark twinkle" style="right:6%; bottom:14%; width:34px" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z"/></svg>
@@ -252,7 +252,7 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
           <span class="eyebrow">{content.steps.eyebrow}</span>
           <h2 class="sec-title">{content.steps.title}</h2>
         </div>
-        <svg class="path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 150 0, 250 70, 400 35 S 650 5, 800 40 S 950 20, 1000 30" fill="none" stroke="#F26B2B" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/></svg>
+        <svg class="path" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 C 150 0, 250 70, 400 35 S 650 5, 800 40 S 950 20, 1000 30" fill="none" stroke="#FF8900" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/></svg>
         <div class="steps">
           {content.steps.items.map((s: any, i: number) => (
             <div class="step reveal">

@@ -21,7 +21,7 @@ const t = (lang: Lang, es: string, en: string) => (lang === 'es' ? es : en);
 // solo cambia cuál está marcado como actual.
 export function getSiteNav(lang: Lang = 'es'): SiteNav {
   return {
-    brand: { name: 'Fase Uno', icon: '/logo-trinautta.png', href: '/' },
+    brand: { name: 'Fase Uno', icon: '/logo-fase-uno.svg', href: '/' },
     items: [
       { id: 'servicios', label: t(lang, 'Servicios', 'Services'), href: `/${lang}/servicios/` },
       { id: 'nosotros', label: t(lang, 'Quiénes somos', 'About us'), href: `/${lang}/nosotros/` },

@@ -157,35 +157,35 @@ const companyJson = JSON.stringify(company);
 <style is:global>
   .cs-modal { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center; padding: 20px; }
   .cs-modal[hidden] { display: none; }
-  .cs-backdrop { position: absolute; inset: 0; background: rgba(23,61,66, 0.55); backdrop-filter: blur(2px); }
+  .cs-backdrop { position: absolute; inset: 0; background: rgba(25, 84, 92, 0.55); backdrop-filter: blur(2px); }
   .cs-panel {
     position: relative; width: 100%; max-width: 640px; max-height: 88vh; overflow-y: auto;
-    background: #fff; border: 1px solid #eadccd; border-radius: 14px; box-shadow: 0 40px 80px -20px rgba(23,61,66,.4);
+    background: #fff; border: 1px solid #eadccd; border-radius: 14px; box-shadow: 0 40px 80px -20px rgba(25, 84, 92,.4);
     padding: 34px 36px;
   }
   .cs-close { position: absolute; top: 14px; right: 16px; background: transparent; border: none; font-size: 1.6rem; line-height: 1; color: #8a9b9d; cursor: pointer; padding: 4px 8px; }
-  .cs-close:hover { color: #173d42; }
-  .cs-badge { display: inline-block; font-family: 'Nunito Sans', sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #173d42; background: #fdeedd; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
-  .cs-title { font-family: 'Nunito Sans', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -.015em; color: #173d42; margin: 0 0 18px; line-height: 1.15; }
+  .cs-close:hover { color: #19545C; }
+  .cs-badge { display: inline-block; font-family: 'Nunito Sans', sans-serif; font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #19545C; background: #fdeedd; padding: 4px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .cs-title { font-family: 'Nunito Sans', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -.015em; color: #19545C; margin: 0 0 18px; line-height: 1.15; }
   .cs-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
   .cs-col { background: #fbf3ea; border: 1px solid #eadccd; border-radius: 8px; padding: 14px 16px; }
   .cs-sub { font-family: 'Nunito Sans', sans-serif; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #8a9b9d; margin-bottom: 6px; }
   .cs-problem, .cs-solution { font-size: .88rem; color: #5b6f72; line-height: 1.6; margin: 0; }
   .cs-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
   .cs-metric { background: #fdeedd; border: 1px solid #ffd6b3; border-radius: 8px; padding: 12px 14px; }
-  .cs-metric-v { font-family: 'Nunito Sans', sans-serif; font-size: 1.15rem; font-weight: 700; color: #f26b2b; line-height: 1.1; }
+  .cs-metric-v { font-family: 'Nunito Sans', sans-serif; font-size: 1.15rem; font-weight: 700; color: #FF8900; line-height: 1.1; }
   .cs-metric-l { font-size: .72rem; color: #5b6f72; margin-top: 4px; line-height: 1.35; }
   .cs-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 24px; }
-  .cs-tag { font-family: 'Nunito Sans', sans-serif; font-size: .7rem; font-weight: 600; color: #173d42; background: #fdeedd; padding: 4px 10px; border-radius: 999px; }
+  .cs-tag { font-family: 'Nunito Sans', sans-serif; font-size: .7rem; font-weight: 600; color: #19545C; background: #fdeedd; padding: 4px 10px; border-radius: 999px; }
   .cs-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-  .cs-full { font-family: 'Nunito Sans', sans-serif; font-size: .88rem; font-weight: 600; color: #fff; background: #173d42; padding: 11px 20px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; display: inline-block; }
+  .cs-full { font-family: 'Nunito Sans', sans-serif; font-size: .88rem; font-weight: 600; color: #fff; background: #19545C; padding: 11px 20px; border-radius: 999px; text-decoration: none; border: none; cursor: pointer; display: inline-block; }
   .cs-full:hover { opacity: .9; }
   a.cs-contact { text-decoration: none; display: inline-block; }
-  .cs-contact { font-family: 'Nunito Sans', sans-serif; font-size: .88rem; font-weight: 600; color: #173d42; background: transparent; border: 1.5px solid #173d42; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
+  .cs-contact { font-family: 'Nunito Sans', sans-serif; font-size: .88rem; font-weight: 600; color: #19545C; background: transparent; border: 1.5px solid #19545C; padding: 10px 18px; border-radius: 999px; cursor: pointer; }
   .cs-secondary { font-family: 'Nunito Sans', sans-serif; font-size: .82rem; font-weight: 600; color: #5b6f72; text-decoration: underline; text-underline-offset: 3px; padding: 6px 4px; }
-  .cs-secondary:hover { color: #173d42; }
+  .cs-secondary:hover { color: #19545C; }
   .cs-modal [hidden] { display: none; }
-  .cs-contact:hover { background: #173d42; color: #fff; }
+  .cs-contact:hover { background: #19545C; color: #fff; }
   @media (max-width: 560px) {
     .cs-cols { grid-template-columns: 1fr; }
     .cs-metrics { grid-template-columns: 1fr; }
