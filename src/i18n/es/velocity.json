@@ -11,6 +11,30 @@
       "Desarrollamos software, integramos inteligencia artificial, brindamos consultoría y capacitamos equipos. Usamos tecnología cuando aporta valor y resuelve una necesidad concreta."
     ]
   },
+  "team": {
+    "eyebrow": "El equipo",
+    "title": "Las personas detrás de Fase Uno",
+    "lead": "Detrás de Fase Uno estamos Mauricio y Fernanda. Aportamos miradas complementarias desde el desarrollo, la docencia, el análisis funcional y los datos.",
+    "linkVerb": "Visitar",
+    "members": [
+      {
+        "name": "Mauricio González",
+        "role": "Desarrollo de software e IA aplicada",
+        "bio": "Profesor de Filosofía y Analista de Sistemas de Computación. Enseña desarrollo de software e inteligencia artificial aplicada, y trabaja como desarrollador y referente técnico.",
+        "photo": "/equipo/mauricio.webp",
+        "alt": "Mauricio González sonriendo en su escritorio",
+        "href": "https://mauricio.expertotech.com.ar/"
+      },
+      {
+        "name": "Fernanda Tárraga",
+        "role": "Análisis funcional y de datos",
+        "bio": "Analista funcional de sistemas y analista de datos, con foco en la calidad de datos. Trabajó en pólizas y facturación en el sector asegurador y se formó en desarrollo web y Scrum.",
+        "photo": "/equipo/fernanda.webp",
+        "alt": "Fernanda Tárraga sonriendo en su escritorio",
+        "href": "https://fernanda.expertotech.com.ar/"
+      }
+    ]
+  },
   "people": {
     "eyebrow": "Cómo trabajamos",
     "members": [

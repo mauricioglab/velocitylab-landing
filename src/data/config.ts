@@ -10,8 +10,10 @@ export const SITE_CONFIG = {
   email: 'mauriciogcode@gmail.com',
   // Formspree endpoint para el formulario de contacto
   formspreeEndpoint: 'https://formspree.io/f/xlgbvgek',
-  // Agendar reunión
-  calendly: 'https://calendly.com/mauricioglab',
+  // reCAPTCHA v2 (casilla) para el botón Enviar. Vacío = sin captcha.
+  // La clave del portal de Mauricio está restringida a su dominio (Google la rechaza
+  // en faseuno.com.ar). Si se crea una clave v2 para este dominio, pegar acá la site key.
+  recaptchaSiteKey: '',
 
   // Idiomas
   defaultLang: 'es' as const,

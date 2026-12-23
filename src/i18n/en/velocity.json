@@ -11,6 +11,30 @@
       "We build software, integrate artificial intelligence, provide consulting and train teams. We use technology when it adds value and solves a concrete need."
     ]
   },
+  "team": {
+    "eyebrow": "The team",
+    "title": "The people behind Fase Uno",
+    "lead": "Behind Fase Uno are Mauricio and Fernanda. We bring complementary perspectives from software development, teaching, functional analysis and data.",
+    "linkVerb": "Visit",
+    "members": [
+      {
+        "name": "Mauricio González",
+        "role": "Software development & applied AI",
+        "bio": "Philosophy teacher and Computer Systems Analyst. He teaches software development and applied artificial intelligence, and works as a developer and technical lead.",
+        "photo": "/equipo/mauricio.webp",
+        "alt": "Mauricio González smiling at his desk",
+        "href": "https://mauricio.expertotech.com.ar/"
+      },
+      {
+        "name": "Fernanda Tárraga",
+        "role": "Functional analysis & data",
+        "bio": "Functional systems analyst and data analyst, focused on data quality. She worked with policy and billing data in the insurance sector and trained in web development and Scrum.",
+        "photo": "/equipo/fernanda.webp",
+        "alt": "Fernanda Tárraga smiling at her desk",
+        "href": "https://fernanda.expertotech.com.ar/"
+      }
+    ]
+  },
   "people": {
     "eyebrow": "How we work",
     "members": [

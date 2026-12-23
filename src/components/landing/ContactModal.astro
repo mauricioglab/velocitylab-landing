@@ -1,7 +1,10 @@
 ---
 /**
- * Contact Modal Component
- * Two-option selector: Send message or Schedule call
+ * Modal de contacto de Fase Uno.
+ *
+ * Formulario directo (sin selector de videollamada), con el mismo enfoque que
+ * el formulario de la web de Mauricio: validación accesible, honeypot,
+ * reCAPTCHA v2 (si hay clave configurada) y envío a Formspree.
  */
 import { SITE_CONFIG } from '../../data/config';
 
@@ -13,222 +16,185 @@ const { lang = 'es' } = Astro.props;
 
 const t = {
   es: {
-    // Initial selection
-    title: '¿Cómo prefieres contactarme?',
-    optionMessage: 'Enviar mensaje',
-    optionMessageDesc: 'Haz click para enviar un mensaje',
-    optionCall: 'Agendar videollamada',
-    optionCallDesc: 'Haz click para agendar una videollamada',
-    // Form
-    formTitle: 'Enviar mensaje',
+    title: 'Conversemos',
+    intro: 'Contanos qué necesitás y te respondemos a la brevedad.',
     name: 'Nombre',
     namePlaceholder: 'Tu nombre',
-    email: 'Email',
+    email: 'Correo electrónico',
     emailPlaceholder: 'tu@email.com',
+    subject: 'Asunto',
+    subjectPlaceholder: '¿Sobre qué querés hablar?',
     message: 'Mensaje',
-    messagePlaceholder: '¿En qué puedo ayudarte?',
+    messagePlaceholder: 'Contanos un poco más…',
+    required: '(obligatorio)',
     send: 'Enviar mensaje',
-    sending: 'Enviando...',
-    back: 'Volver',
-    // States
+    // Estados
     success: '¡Mensaje enviado!',
-    successDetail: 'Te responderé lo antes posible.',
-    error: 'Error al enviar',
-    errorDetail: 'Por favor intenta nuevamente.',
+    successDetail: 'Te responderemos lo antes posible.',
+    error: 'No pudimos enviar tu mensaje',
+    errorDetail: 'Intentá de nuevo en unos minutos.',
     close: 'Cerrar',
     tryAgain: 'Intentar de nuevo'
   },
   en: {
-    // Initial selection
-    title: 'How would you like to contact me?',
-    optionMessage: 'Send a message',
-    optionMessageDesc: 'I\'ll reply within 24 hours',
-    optionCall: 'Schedule a video call',
-    optionCallDesc: 'Pick a day and time that works for you',
-    // Form
-    formTitle: 'Send a message',
+    title: 'Let’s talk',
+    intro: 'Tell us what you need and we’ll get back to you soon.',
     name: 'Name',
     namePlaceholder: 'Your name',
     email: 'Email',
-    emailPlaceholder: 'your@email.com',
+    emailPlaceholder: 'you@email.com',
+    subject: 'Subject',
+    subjectPlaceholder: 'What would you like to talk about?',
     message: 'Message',
-    messagePlaceholder: 'How can I help you?',
+    messagePlaceholder: 'Tell us a little more…',
+    required: '(required)',
     send: 'Send message',
-    sending: 'Sending...',
-    back: 'Back',
     // States
     success: 'Message sent!',
-    successDetail: 'I\'ll get back to you soon.',
-    error: 'Failed to send',
-    errorDetail: 'Please try again.',
+    successDetail: 'We’ll get back to you as soon as possible.',
+    error: 'We couldn’t send your message',
+    errorDetail: 'Please try again in a few minutes.',
     close: 'Close',
     tryAgain: 'Try again'
   }
 };
 
 const labels = t[lang];
+const recaptchaSiteKey = SITE_CONFIG.recaptchaSiteKey;
 ---
 
 <!-- Contact Modal Overlay -->
-<div 
-  id="contactModal" 
+<div
+  id="contactModal"
   class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4"
   role="dialog"
   aria-modal="true"
   aria-labelledby="contactModalTitle"
   data-formspree={SITE_CONFIG.formspreeEndpoint}
-  data-calendly={SITE_CONFIG.calendly}
+  data-recaptcha={recaptchaSiteKey}
   data-lang={lang}
 >
   <!-- Modal Content -->
-  <div class="relative bg-[#FFF7EE] dark:bg-[#FFF7EE] border-2 border-[#19545C] rounded-3xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
-    
+  <div class="relative bg-[#FFF7EE] border-2 border-[#19545C] rounded-3xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto">
+
     <!-- Close Button (always visible) -->
-    <button 
+    <button
+      type="button"
       id="closeContactModal"
-      class="absolute top-4 right-4 p-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition z-10"
-      aria-label="Close"
+      class="absolute top-4 right-4 p-2 rounded-lg text-[#19545C]/60 hover:text-[#19545C] hover:bg-[#f1d9c2] transition z-10"
+      aria-label={labels.close}
     >
-      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
       </svg>
     </button>
 
-    <!-- ==================== -->
-    <!-- SELECTION VIEW -->
-    <!-- ==================== -->
-    <div id="selectionView" class="p-6">
-      <h2 id="contactModalTitle" class="text-xl font-bold text-slate-900 dark:text-white text-center mb-6">
-        {labels.title}
-      </h2>
-      
-      <div class="space-y-3">
-        <!-- Option: Send Message -->
-        <button
-          id="selectMessageOption"
-          class="w-full p-4 rounded-xl border-2 border-slate-200 dark:border-slate-600 hover:border-blue-500 dark:hover:border-blue-400 bg-slate-50 dark:bg-slate-700/50 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-all group text-left"
-        >
-          <div class="flex items-center gap-4">
-            <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center flex-shrink-0 group-hover:bg-blue-200 dark:group-hover:bg-blue-800/40 transition">
-              <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-              </svg>
-            </div>
-            <div>
-              <span class="font-semibold text-slate-900 dark:text-white block">{labels.optionMessage}</span>
-              <span class="text-sm text-slate-500 dark:text-slate-400">{labels.optionMessageDesc}</span>
-            </div>
-            <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 ml-auto group-hover:text-blue-500 dark:group-hover:text-blue-400 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
-            </svg>
-          </div>
-        </button>
-
-        <!-- Option: Schedule Call -->
-        <a
-          href={SITE_CONFIG.calendly}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full p-4 rounded-xl border-2 border-slate-200 dark:border-slate-600 hover:border-green-500 dark:hover:border-green-400 bg-slate-50 dark:bg-slate-700/50 hover:bg-green-50 dark:hover:bg-green-900/20 transition-all group text-left flex"
-        >
-          <div class="flex items-center gap-4 w-full">
-            <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900/40 flex items-center justify-center flex-shrink-0 group-hover:bg-green-200 dark:group-hover:bg-green-800/40 transition">
-              <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-              </svg>
-            </div>
-            <div>
-              <span class="font-semibold text-slate-900 dark:text-white block">{labels.optionCall}</span>
-              <span class="text-sm text-slate-500 dark:text-slate-400">{labels.optionCallDesc}</span>
-            </div>
-            <svg class="w-5 h-5 text-slate-400 dark:text-slate-500 ml-auto group-hover:text-green-500 dark:group-hover:text-green-400 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
-            </svg>
-          </div>
-        </a>
-      </div>
+    <!-- Header -->
+    <div class="px-6 pt-6 pr-14">
+      <h2 id="contactModalTitle" class="text-2xl font-bold text-vcl-petroleo">{labels.title}</h2>
     </div>
 
     <!-- ==================== -->
     <!-- FORM VIEW -->
     <!-- ==================== -->
-    <div id="formView" class="hidden">
-      <!-- Header with back button -->
-      <div class="flex items-center gap-3 p-5 border-b border-slate-200 dark:border-slate-700">
-        <button 
-          id="backToSelection"
-          class="p-2 -ml-2 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition"
-          aria-label="Back"
-        >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
-          </svg>
-        </button>
-        <h2 class="text-lg font-bold text-slate-900 dark:text-white">
-          {labels.formTitle}
-        </h2>
-      </div>
+    <div id="formView">
+      <p class="px-6 pt-1 text-sm text-[#5b6f72]">{labels.intro}</p>
 
-      <!-- Form -->
-      <form id="contactForm" class="p-5 space-y-4">
+      <form id="contactForm" class="px-6 pb-6 pt-4 space-y-4" action={SITE_CONFIG.formspreeEndpoint} method="post" novalidate>
         <!-- Honeypot field (hidden, for bot detection) -->
-        <input type="text" name="_gotcha" class="hidden" tabindex="-1" autocomplete="off" />
-        
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px" />
+
         <!-- Name -->
         <div>
-          <label for="contactName" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-            {labels.name}
+          <label for="contactName" class="block text-sm font-semibold text-vcl-petroleo mb-1.5">
+            {labels.name}<span class="ml-1 text-xs font-normal text-[#7b8c8e]">{labels.required}</span>
           </label>
           <input
             type="text"
             id="contactName"
             name="name"
+            autocomplete="name"
             required
+            aria-describedby="contactName-err"
+            aria-invalid="false"
             placeholder={labels.namePlaceholder}
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#d9c5b3] bg-white text-sm text-slate-900 placeholder-slate-400 transition focus:outline-none focus:border-transparent focus:ring-2 focus:ring-[#FF8900] aria-[invalid=true]:border-[#b42318] aria-[invalid=true]:focus:ring-[#b42318]"
           />
+          <div id="contactName-err" class="mt-1 text-xs text-[#b42318]" role="alert"></div>
         </div>
 
         <!-- Email -->
         <div>
-          <label for="contactEmail" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-            {labels.email}
+          <label for="contactEmail" class="block text-sm font-semibold text-vcl-petroleo mb-1.5">
+            {labels.email}<span class="ml-1 text-xs font-normal text-[#7b8c8e]">{labels.required}</span>
           </label>
           <input
             type="email"
             id="contactEmail"
             name="email"
+            autocomplete="email"
             required
+            aria-describedby="contactEmail-err"
+            aria-invalid="false"
             placeholder={labels.emailPlaceholder}
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition text-sm"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#d9c5b3] bg-white text-sm text-slate-900 placeholder-slate-400 transition focus:outline-none focus:border-transparent focus:ring-2 focus:ring-[#FF8900] aria-[invalid=true]:border-[#b42318] aria-[invalid=true]:focus:ring-[#b42318]"
           />
+          <div id="contactEmail-err" class="mt-1 text-xs text-[#b42318]" role="alert"></div>
+        </div>
+
+        <!-- Subject -->
+        <div>
+          <label for="contactSubject" class="block text-sm font-semibold text-vcl-petroleo mb-1.5">
+            {labels.subject}<span class="ml-1 text-xs font-normal text-[#7b8c8e]">{labels.required}</span>
+          </label>
+          <input
+            type="text"
+            id="contactSubject"
+            name="subject"
+            required
+            aria-describedby="contactSubject-err"
+            aria-invalid="false"
+            placeholder={labels.subjectPlaceholder}
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#d9c5b3] bg-white text-sm text-slate-900 placeholder-slate-400 transition focus:outline-none focus:border-transparent focus:ring-2 focus:ring-[#FF8900] aria-[invalid=true]:border-[#b42318] aria-[invalid=true]:focus:ring-[#b42318]"
+          />
+          <div id="contactSubject-err" class="mt-1 text-xs text-[#b42318]" role="alert"></div>
         </div>
 
         <!-- Message -->
         <div>
-          <label for="contactMessage" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
-            {labels.message}
+          <label for="contactMessage" class="block text-sm font-semibold text-vcl-petroleo mb-1.5">
+            {labels.message}<span class="ml-1 text-xs font-normal text-[#7b8c8e]">{labels.required}</span>
           </label>
           <textarea
             id="contactMessage"
             name="message"
             required
-            rows="3"
+            rows="4"
+            aria-describedby="contactMessage-err"
+            aria-invalid="false"
             placeholder={labels.messagePlaceholder}
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition resize-none text-sm"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#d9c5b3] bg-white text-sm text-slate-900 placeholder-slate-400 transition focus:outline-none focus:border-transparent focus:ring-2 focus:ring-[#FF8900] aria-[invalid=true]:border-[#b42318] aria-[invalid=true]:focus:ring-[#b42318] resize-y"
           ></textarea>
+          <div id="contactMessage-err" class="mt-1 text-xs text-[#b42318]" role="alert"></div>
         </div>
+
+        {recaptchaSiteKey && (
+          <div>
+            <div id="contactRecaptcha"></div>
+            <div class="mt-1 text-xs text-[#b42318]" data-captcha-err role="alert"></div>
+          </div>
+        )}
 
         <!-- Submit Button -->
         <button
           type="submit"
           id="submitContactForm"
-          class="w-full px-4 py-3 rounded-full bg-blue-600 text-white font-semibold hover:bg-blue-700 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          class="w-full px-4 py-3 rounded-full bg-[#19545C] text-white text-sm font-bold hover:bg-[#123F45] transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          <svg id="sendIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg id="sendIcon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
           </svg>
-          <svg id="loadingIcon" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24">
+          <svg id="loadingIcon" class="w-5 h-5 animate-spin hidden" fill="none" viewBox="0 0 24 24" aria-hidden="true">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
           </svg>
@@ -240,17 +206,18 @@ const labels = t[lang];
     <!-- ==================== -->
     <!-- SUCCESS STATE -->
     <!-- ==================== -->
-    <div id="successState" class="hidden p-6 text-center">
-      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-100 dark:bg-green-900/30 flex items-center justify-center">
-        <svg class="w-7 h-7 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div id="successState" class="hidden px-6 pb-6 pt-2 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#EAF7F5] flex items-center justify-center">
+        <svg class="w-7 h-7 text-[#1F7A6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
         </svg>
       </div>
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">{labels.success}</h3>
-      <p class="text-slate-500 dark:text-slate-400 text-sm mb-5">{labels.successDetail}</p>
+      <h3 class="text-lg font-bold text-[#19545C] mb-1">{labels.success}</h3>
+      <p class="text-[#5b6f72] text-sm mb-5">{labels.successDetail}</p>
       <button
+        type="button"
         id="closeSuccessModal"
-        class="px-5 py-2.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium hover:bg-slate-200 dark:hover:bg-slate-600 transition"
+        class="px-5 py-2.5 rounded-full bg-[#f1d9c2] text-[#19545C] text-sm font-semibold hover:bg-[#eadccd] transition"
       >
         {labels.close}
       </button>
@@ -259,17 +226,18 @@ const labels = t[lang];
     <!-- ==================== -->
     <!-- ERROR STATE -->
     <!-- ==================== -->
-    <div id="errorState" class="hidden p-6 text-center">
-      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-        <svg class="w-7 h-7 text-red-600 dark:text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div id="errorState" class="hidden px-6 pb-6 pt-2 text-center">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-[#FDECEA] flex items-center justify-center">
+        <svg class="w-7 h-7 text-[#b42318]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
         </svg>
       </div>
-      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-1">{labels.error}</h3>
-      <p class="text-slate-500 dark:text-slate-400 text-sm mb-5">{labels.errorDetail}</p>
+      <h3 class="text-lg font-bold text-[#19545C] mb-1">{labels.error}</h3>
+      <p class="text-[#5b6f72] text-sm mb-5">{labels.errorDetail}</p>
       <button
+        type="button"
         id="retryContactForm"
-        class="px-5 py-2.5 rounded-full bg-blue-600 text-white font-medium hover:bg-blue-700 transition"
+        class="px-5 py-2.5 rounded-full bg-[#19545C] text-white text-sm font-semibold hover:bg-[#123F45] transition"
       >
         {labels.tryAgain}
       </button>
@@ -278,165 +246,273 @@ const labels = t[lang];
 </div>
 
 <script is:inline>
-(function() {
+(function () {
   const modal = document.getElementById('contactModal');
-  const selectionView = document.getElementById('selectionView');
-  const formView = document.getElementById('formView');
+  if (!modal) return;
+
   const form = document.getElementById('contactForm');
+  const formView = document.getElementById('formView');
+  const successState = document.getElementById('successState');
+  const errorState = document.getElementById('errorState');
   const closeBtn = document.getElementById('closeContactModal');
-  const selectMessageBtn = document.getElementById('selectMessageOption');
-  const backBtn = document.getElementById('backToSelection');
+  const closeSuccessBtn = document.getElementById('closeSuccessModal');
+  const retryBtn = document.getElementById('retryContactForm');
   const submitBtn = document.getElementById('submitContactForm');
   const submitText = document.getElementById('submitText');
   const sendIcon = document.getElementById('sendIcon');
   const loadingIcon = document.getElementById('loadingIcon');
-  const successState = document.getElementById('successState');
-  const errorState = document.getElementById('errorState');
-  const closeSuccessBtn = document.getElementById('closeSuccessModal');
-  const retryBtn = document.getElementById('retryContactForm');
-  
-  const formspreeEndpoint = modal?.dataset.formspree || '';
-  const lang = modal?.dataset.lang || 'es';
-  
+  const recaptchaContainer = document.getElementById('contactRecaptcha');
+
+  const lang = modal.dataset.lang === 'en' ? 'en' : 'es';
+  const endpoint = modal.dataset.formspree || '';
+  const recaptchaSiteKey = modal.dataset.recaptcha || '';
+
+  const messages = {
+    es: {
+      name: 'Escribí tu nombre.',
+      email: 'Escribí un correo electrónico válido.',
+      subject: 'Escribí el asunto.',
+      message: 'Escribí tu mensaje.',
+      captcha: 'Marcá «No soy un robot».'
+    },
+    en: {
+      name: 'Please enter your name.',
+      email: 'Please enter a valid email address.',
+      subject: 'Please enter a subject.',
+      message: 'Please enter your message.',
+      captcha: 'Please tick “I’m not a robot”.'
+    }
+  };
+
   const texts = {
-    es: { send: 'Enviar mensaje', sending: 'Enviando...' },
-    en: { send: 'Send message', sending: 'Sending...' }
+    es: { send: 'Enviar mensaje', sending: 'Enviando…' },
+    en: { send: 'Send message', sending: 'Sending…' }
   };
-  
-  // View management
-  function showSelection() {
-    selectionView?.classList.remove('hidden');
-    formView?.classList.add('hidden');
-    successState?.classList.add('hidden');
-    errorState?.classList.add('hidden');
+  const text = texts[lang];
+
+  let lastFocused = null;
+  let isOpen = false;
+  let submitting = false;
+  let recaptchaWidgetId = null;
+  let recaptchaLoading = false;
+
+  function isCaptchaRequired() {
+    return Boolean(recaptchaSiteKey && recaptchaContainer);
   }
-  
-  function showFormView() {
-    selectionView?.classList.add('hidden');
-    formView?.classList.remove('hidden');
-    successState?.classList.add('hidden');
-    errorState?.classList.add('hidden');
-    // Focus first input
-    setTimeout(() => {
-      const firstInput = form?.querySelector('input[type="text"]');
-      if (firstInput) firstInput.focus();
-    }, 100);
+
+  function clearCaptchaError() {
+    const err = form.querySelector('[data-captcha-err]');
+    if (err) err.textContent = '';
   }
-  
-  function showSuccess() {
-    selectionView?.classList.add('hidden');
-    formView?.classList.add('hidden');
-    successState?.classList.remove('hidden');
-    errorState?.classList.add('hidden');
-  }
-  
-  function showError() {
-    selectionView?.classList.add('hidden');
-    formView?.classList.add('hidden');
-    successState?.classList.add('hidden');
-    errorState?.classList.remove('hidden');
-  }
-  
-  function setLoading(loading) {
-    if (submitBtn) submitBtn.disabled = loading;
-    if (submitText) submitText.textContent = loading ? texts[lang].sending : texts[lang].send;
-    if (sendIcon) sendIcon.classList.toggle('hidden', loading);
-    if (loadingIcon) loadingIcon.classList.toggle('hidden', !loading);
-  }
-  
-  // Open modal function - shows selection first
-  window.openContactModal = function() {
-    if (modal) {
-      showSelection();
-      form?.reset();
-      setLoading(false);
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-  };
-  
-  // Close modal function
-  function closeModal() {
-    if (modal) {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.style.overflow = '';
+
+  function renderRecaptcha() {
+    if (!isCaptchaRequired() || recaptchaWidgetId !== null) return;
+    if (!window.grecaptcha || typeof window.grecaptcha.render !== 'function') return;
+    try {
+      recaptchaWidgetId = window.grecaptcha.render(recaptchaContainer, {
+        sitekey: recaptchaSiteKey,
+        size: 'compact',
+        theme: 'light',
+        callback: clearCaptchaError,
+        'expired-callback': clearCaptchaError,
+        'error-callback': clearCaptchaError
+      });
+    } catch (error) {
+      console.error('No se pudo mostrar reCAPTCHA:', error);
     }
   }
-  
-  // Select message option -> show form
-  selectMessageBtn?.addEventListener('click', showFormView);
-  
-  // Back to selection
-  backBtn?.addEventListener('click', showSelection);
-  
-  // Close on button clicks
-  closeBtn?.addEventListener('click', closeModal);
-  closeSuccessBtn?.addEventListener('click', closeModal);
-  
-  // Retry button - go back to form
-  retryBtn?.addEventListener('click', function() {
-    showFormView();
-    setLoading(false);
-  });
-  
-  // Close on backdrop click
-  modal?.addEventListener('click', function(e) {
-    if (e.target === modal) closeModal();
-  });
-  
-  // Close on Escape key
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
-      closeModal();
-    }
-  });
-  
-  // Form submission
-  form?.addEventListener('submit', async function(e) {
-    e.preventDefault();
-    
-    // Check honeypot (bot detection)
-    const honeypot = form.querySelector('input[name="_gotcha"]');
-    if (honeypot && honeypot.value) {
-      showSuccess(); // Fake success for bots
+
+  function loadRecaptcha() {
+    if (!isCaptchaRequired() || recaptchaWidgetId !== null) return;
+    if (window.grecaptcha && typeof window.grecaptcha.render === 'function') {
+      renderRecaptcha();
       return;
     }
-    
-    setLoading(true);
-    
-    const formData = new FormData(form);
-    
+    if (recaptchaLoading) return;
+    recaptchaLoading = true;
+
+    window.__contactRecaptchaOnLoad = function () {
+      recaptchaLoading = false;
+      if (isOpen) renderRecaptcha();
+    };
+
+    const script = document.createElement('script');
+    script.src = 'https://www.google.com/recaptcha/api.js?onload=__contactRecaptchaOnLoad&render=explicit&hl=' + lang;
+    script.async = true;
+    script.defer = true;
+    script.onerror = function () {
+      recaptchaLoading = false;
+      console.error('No se pudo cargar el script de reCAPTCHA.');
+    };
+    document.head.appendChild(script);
+  }
+
+  function resetRecaptcha() {
+    if (recaptchaWidgetId === null || !window.grecaptcha || typeof window.grecaptcha.reset !== 'function') return;
     try {
-      const response = await fetch(formspreeEndpoint, {
+      window.grecaptcha.reset(recaptchaWidgetId);
+    } catch (error) {
+      console.error('No se pudo reiniciar reCAPTCHA:', error);
+    }
+  }
+
+  function hideAllViews() {
+    formView.classList.add('hidden');
+    successState.classList.add('hidden');
+    errorState.classList.add('hidden');
+  }
+
+  function clearFieldErrors() {
+    form.querySelectorAll('input[required], textarea[required]').forEach(function (el) {
+      el.setAttribute('aria-invalid', 'false');
+      const err = document.getElementById(el.id + '-err');
+      if (err) err.textContent = '';
+    });
+    clearCaptchaError();
+  }
+
+  function showFormView() {
+    hideAllViews();
+    formView.classList.remove('hidden');
+  }
+
+  function showSuccess() {
+    hideAllViews();
+    successState.classList.remove('hidden');
+  }
+
+  function showError() {
+    hideAllViews();
+    errorState.classList.remove('hidden');
+  }
+
+  function setSubmitting(value) {
+    submitting = value;
+    if (submitBtn) submitBtn.disabled = value;
+    if (submitText) submitText.textContent = value ? text.sending : text.send;
+    if (sendIcon) sendIcon.classList.toggle('hidden', value);
+    if (loadingIcon) loadingIcon.classList.toggle('hidden', !value);
+  }
+
+  function validate() {
+    let firstInvalid = null;
+
+    form.querySelectorAll('input[required], textarea[required]').forEach(function (el) {
+      const err = document.getElementById(el.id + '-err');
+      const ok = el.value.trim() !== '' && el.checkValidity();
+      el.setAttribute('aria-invalid', ok ? 'false' : 'true');
+      if (err) err.textContent = ok ? '' : (messages[lang][el.name] || '');
+      if (!ok && !firstInvalid) firstInvalid = el;
+    });
+
+    if (isCaptchaRequired()) {
+      const captchaErr = form.querySelector('[data-captcha-err]');
+      const token = form.querySelector('[name="g-recaptcha-response"]');
+      const solved = Boolean(token && token.value);
+      if (captchaErr) captchaErr.textContent = solved ? '' : messages[lang].captcha;
+      if (!solved && !firstInvalid) firstInvalid = recaptchaContainer;
+    }
+
+    if (firstInvalid && typeof firstInvalid.focus === 'function') firstInvalid.focus();
+    return !firstInvalid;
+  }
+
+  // Al corregir un campo, quitamos su error en cuanto vuelve a ser válido.
+  form.querySelectorAll('input[required], textarea[required]').forEach(function (el) {
+    el.addEventListener('input', function () {
+      if (el.getAttribute('aria-invalid') !== 'true') return;
+      const ok = el.value.trim() !== '' && el.checkValidity();
+      if (!ok) return;
+      el.setAttribute('aria-invalid', 'false');
+      const err = document.getElementById(el.id + '-err');
+      if (err) err.textContent = '';
+    });
+  });
+
+  // Abrir el modal siempre en el formulario (nunca hay selector de videollamada).
+  window.openContactModal = function () {
+    lastFocused = document.activeElement;
+    clearFieldErrors();
+    showFormView();
+    setSubmitting(false);
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+    isOpen = true;
+    loadRecaptcha();
+    window.setTimeout(function () {
+      const firstInput = form.querySelector('input[type="text"]:not([name="_gotcha"])');
+      if (firstInput) firstInput.focus();
+    }, 60);
+  };
+
+  function closeModal() {
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    isOpen = false;
+    if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
+  }
+
+  closeBtn.addEventListener('click', closeModal);
+  closeSuccessBtn.addEventListener('click', closeModal);
+
+  retryBtn.addEventListener('click', function () {
+    showFormView();
+    setSubmitting(false);
+  });
+
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+  });
+
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (submitting) return;
+    if (!validate()) return;
+    if (!endpoint) {
+      showError();
+      return;
+    }
+
+    setSubmitting(true);
+
+    try {
+      const response = await fetch(endpoint, {
         method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
       });
-      
+
       if (response.ok) {
+        form.reset();
+        clearFieldErrors();
+        resetRecaptcha();
         showSuccess();
       } else {
+        console.error('Formspree respondió con error:', response.status);
+        resetRecaptcha();
         showError();
       }
     } catch (error) {
-      console.error('Form submission error:', error);
+      console.error('Error al enviar el formulario de contacto:', error);
+      resetRecaptcha();
       showError();
+    } finally {
+      setSubmitting(false);
     }
-    
-    setLoading(false);
   });
-  
-  // Attach to all contact triggers
-  document.addEventListener('click', function(e) {
-    const trigger = e.target.closest('[data-contact-trigger]');
-    if (trigger) {
-      e.preventDefault();
-      window.openContactModal();
-    }
+
+  // Cualquier botón o enlace con data-contact-trigger abre el modal.
+  document.addEventListener('click', function (event) {
+    const trigger = event.target.closest ? event.target.closest('[data-contact-trigger]') : null;
+    if (!trigger) return;
+    event.preventDefault();
+    window.openContactModal();
   });
 })();
 </script>
