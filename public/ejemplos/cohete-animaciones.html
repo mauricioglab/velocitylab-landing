@@ -140,17 +140,19 @@
       position: absolute;
       z-index: 0;
       left: 50%;
-      top: 76%;
-      width: 13%;
-      height: 24%;
+      top: 70%;
+      width: 24%;
+      height: 32%;
       pointer-events: none;
       opacity: 0;
       transform: translateX(-50%) scale(.2, .1);
       transform-origin: 50% 0%;
-      background: linear-gradient(180deg, #FFF2B0 0%, #FFD166 25%, #FF9A2E 55%, #FF8900 82%, rgba(255, 137, 0, 0) 100%);
-      clip-path: polygon(50% 100%, 12% 66%, 24% 28%, 50% 0%, 76% 28%, 88% 66%);
-      filter: drop-shadow(0 0 10px rgba(255, 137, 0, .7));
+      background: linear-gradient(180deg, #FFF7D0 0%, #FFE27A 15%, #FFB347 38%, #FF8A00 62%, #FF6A00 82%, rgba(255, 106, 0, 0) 100%);
+      clip-path: polygon(50% 100%, 4% 70%, 18% 34%, 36% 8%, 50% 0%, 64% 8%, 82% 34%, 96% 70%);
+      filter: drop-shadow(0 0 12px rgba(255, 137, 0, .75)) drop-shadow(0 0 26px rgba(255, 137, 0, .3));
     }
+    .hero-art .rocket-flame::before { content: ''; position: absolute; inset: 12% 22% 8%; clip-path: polygon(50% 100%, 6% 65%, 24% 27%, 50% 0%, 76% 27%, 94% 65%); background: radial-gradient(ellipse at 50% 100%, #FFFBE8 0%, #FFF2A0 28%, #FFD166 55%, rgba(255, 179, 71, 0) 82%); opacity: .95; }
+    .hero-art .rocket-flame::after { content: ''; position: absolute; left: 50%; bottom: 18%; width: 30%; height: 34%; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, #FFFFFF 0%, #FFF6C8 45%, rgba(255, 246, 200, 0) 100%); filter: blur(1px); opacity: .9; }
     .hero-art .rocket-smoke { position: absolute; z-index: 0; left: 50%; top: 78%; width: 0; height: 0; pointer-events: none; }
     .hero-art .rocket-smoke span {
       position: absolute;
@@ -170,7 +172,7 @@
 
     /* Fuego + humo: CSS compartido por los cinco ejemplos. */
     .hero-art.is-firing .rocket-flame { animation: rocket-flame 2s linear both; }
-    .hero-art.is-firing .rocket-smoke span { animation: rocket-smoke 2.2s ease-out both; animation-delay: var(--delay, 0ms); }
+    .hero-art.is-firing .rocket-smoke span { animation: rocket-smoke var(--dur, 2.2s) ease-out both; animation-delay: var(--delay, 0ms); }
 
     /* Ejemplo 1: la implementación que ya usa la portada. */
     #demo-css .hero-art.is-firing .rocket-trick { animation: rocket-launch 3.6s ease-in-out both; }
@@ -190,10 +192,11 @@
       100% { opacity: 0; transform: translateX(-50%) scale(.2, .2); }
     }
     @keyframes rocket-smoke {
-      0% { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
-      10% { opacity: .9; transform: translate(-50%, -50%) scale(.72); }
-      28% { opacity: .75; transform: translate(calc(-50% + var(--dx) * .65), calc(-50% + var(--dy) * .55)) scale(calc(var(--s) * .92)); }
-      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) * 1.7)) scale(var(--s)); }
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.2) rotate(0deg); }
+      10% { opacity: .92; transform: translate(-50%, -50%) scale(.74) rotate(calc(var(--spin, 0deg) * .15)); }
+      28% { opacity: .8; transform: translate(calc(-50% + var(--dx) * .65), calc(-50% + var(--dy) * .55)) scale(calc(var(--s) * .92)) rotate(calc(var(--spin, 0deg) * .45)); }
+      55% { opacity: .55; transform: translate(calc(-50% + var(--dx) * .86), calc(-50% + var(--dy) * 1.1)) scale(calc(var(--s) * 1.1)) rotate(calc(var(--spin, 0deg) * .75)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) * 1.7)) scale(var(--s)) rotate(var(--spin, 0deg)); }
     }
     @keyframes rocket-launch {
       0% { transform: translate(0, 0) rotate(0deg) scale(1); }
@@ -313,13 +316,20 @@
       <div class="ring"></div>
       <div class="rocket-float">
         <div class="rocket-smoke">
-          <span style="--size:46px;--dx:-28px;--dy:36px;--s:1.55;--delay:350ms"></span>
-          <span style="--size:40px;--dx:32px;--dy:30px;--s:1.65;--delay:410ms"></span>
-          <span style="--size:30px;--dx:-48px;--dy:20px;--s:1.5;--delay:480ms"></span>
-          <span style="--size:28px;--dx:54px;--dy:22px;--s:1.55;--delay:530ms"></span>
-          <span style="--size:24px;--dx:2px;--dy:40px;--s:1.8;--delay:440ms"></span>
-          <span style="--size:20px;--dx:-72px;--dy:34px;--s:1.6;--delay:590ms"></span>
-          <span style="--size:18px;--dx:70px;--dy:33px;--s:1.6;--delay:610ms"></span>
+          <span style="--size:46px;--dx:-28px;--dy:36px;--s:1.55;--delay:350ms;--spin:-22deg;--dur:2.2s"></span>
+          <span style="--size:40px;--dx:32px;--dy:30px;--s:1.65;--delay:410ms;--spin:18deg;--dur:2.25s"></span>
+          <span style="--size:30px;--dx:-48px;--dy:20px;--s:1.5;--delay:480ms;--spin:-30deg;--dur:2.15s"></span>
+          <span style="--size:28px;--dx:54px;--dy:22px;--s:1.55;--delay:530ms;--spin:26deg;--dur:2.3s"></span>
+          <span style="--size:24px;--dx:2px;--dy:40px;--s:1.8;--delay:440ms;--spin:9deg;--dur:2.4s"></span>
+          <span style="--size:20px;--dx:-72px;--dy:34px;--s:1.6;--delay:590ms;--spin:-18deg;--dur:2.15s"></span>
+          <span style="--size:18px;--dx:70px;--dy:33px;--s:1.6;--delay:610ms;--spin:20deg;--dur:2.2s"></span>
+          <span style="--size:50px;--dx:-2px;--dy:28px;--s:1.7;--delay:340ms;--spin:8deg;--dur:2.35s"></span>
+          <span style="--size:34px;--dx:18px;--dy:26px;--s:1.65;--delay:500ms;--spin:-16deg;--dur:2.3s"></span>
+          <span style="--size:32px;--dx:-30px;--dy:36px;--s:1.65;--delay:470ms;--spin:24deg;--dur:2.2s"></span>
+          <span style="--size:34px;--dx:45px;--dy:30px;--s:1.65;--delay:560ms;--spin:-25deg;--dur:2.2s"></span>
+          <span style="--size:30px;--dx:-90px;--dy:20px;--s:1.5;--delay:640ms;--spin:12deg;--dur:2.15s"></span>
+          <span style="--size:32px;--dx:92px;--dy:18px;--s:1.5;--delay:630ms;--spin:-14deg;--dur:2.2s"></span>
+          <span style="--size:24px;--dx:12px;--dy:32px;--s:1.75;--delay:690ms;--spin:28deg;--dur:2.1s"></span>
         </div>
         <div class="rocket-trick">
           <span class="rocket-flame"></span>
