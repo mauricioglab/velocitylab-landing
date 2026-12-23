@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Cohete Fase Uno · Laboratorio de animaciones</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #19545C;
+      --naranja: #FF8900;
+      --amarillo: #FFB347;
+      --turquesa: #2AAE9B;
+      --crema: #F8E9DB;
+      --crema-2: #FFF7EE;
+      --muted: rgba(25, 84, 92, .78);
+      --line: rgba(25, 84, 92, .16);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { background: var(--crema); }
+    body {
+      margin: 0;
+      background: var(--crema);
+      color: var(--ink);
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    .top {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 28px 32px;
+    }
+    .eyebrow {
+      display: inline-block;
+      margin: 0 0 12px;
+      color: #0B766E;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1, h2 { font-family: 'Bricolage Grotesque', 'Nunito Sans', system-ui, sans-serif; line-height: 1.08; letter-spacing: -.02em; margin: 0; }
+    h1 { max-width: 930px; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; margin-bottom: 16px; }
+    .lead { max-width: 790px; margin: 0 0 24px; color: var(--muted); font-size: 1.06rem; }
+    .top-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+    .hint { margin: 0; color: var(--muted); font-size: .86rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--crema);
+      padding: 11px 20px;
+      font: 700 .9rem/1.2 'Nunito Sans', system-ui, sans-serif;
+      cursor: pointer;
+      transition: transform .15s ease, background .15s ease, opacity .15s ease;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); background: #123F45; }
+    .btn:focus-visible { outline: 3px solid var(--naranja); outline-offset: 3px; }
+    .btn:disabled { opacity: .58; cursor: default; }
+    .btn-all { box-shadow: 4px 4px 0 var(--naranja); }
+    .btn-all:hover:not(:disabled) { box-shadow: 6px 6px 0 var(--naranja); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 28px 48px;
+    }
+    .demo {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 22px 22px 20px;
+      background: var(--crema-2);
+      border: 2px solid var(--ink);
+      border-radius: 28px;
+    }
+    .demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .chip {
+      display: inline-block;
+      margin: 0 0 7px;
+      padding: 4px 10px 3px;
+      border-radius: 999px;
+      background: var(--amarillo);
+      color: var(--ink);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .demo-head h2 { font-size: 1.55rem; font-weight: 800; }
+    .lib-meta {
+      flex: none;
+      margin-top: 4px;
+      padding: 4px 9px;
+      border: 1px solid #d9c5b3;
+      border-radius: 999px;
+      color: #5b6f72;
+      font-size: .7rem;
+      font-weight: 700;
+      line-height: 1.4;
+      white-space: nowrap;
+    }
+    .desc { margin: 12px 0 4px; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+    .desc code {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(25, 84, 92, .08);
+      font: .88em/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    .stage { display: flex; flex: 1; align-items: center; justify-content: center; padding: 12px 0 42px; overflow: hidden; }
+    .demo-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .doc-link { color: var(--ink); font-size: .8rem; font-weight: 700; text-underline-offset: 3px; }
+    .doc-link:hover { color: #0B766E; }
+    .demo.is-failed .play { background: #f1d9c2; color: var(--ink); opacity: 1; }
+
+    /* El cohete de la portada, aislado para cada ejemplo. */
+    .hero-art { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1; }
+    .hero-art .sun { position: absolute; inset: 8% 6% 6% 10%; border-radius: 50%; background: #FFD79A; }
+    .hero-art .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed rgba(25, 84, 92, .25); }
+    .hero-art .rocket-float { position: absolute; left: 8%; top: 12%; width: 84%; }
+    .hero-art .rocket-trick { position: relative; z-index: 1; transform-origin: 50% 50%; }
+    .hero-art .rocket { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 0 rgba(25, 84, 92, .08)); user-select: none; -webkit-user-drag: none; }
+    .hero-art .rocket-flame {
+      position: absolute;
+      z-index: 0;
+      left: 50%;
+      top: 76%;
+      width: 13%;
+      height: 24%;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateX(-50%) scale(.2, .1);
+      transform-origin: 50% 0%;
+      background: linear-gradient(180deg, #FFF2B0 0%, #FFD166 25%, #FF9A2E 55%, #FF8900 82%, rgba(255, 137, 0, 0) 100%);
+      clip-path: polygon(50% 100%, 12% 66%, 24% 28%, 50% 0%, 76% 28%, 88% 66%);
+      filter: drop-shadow(0 0 10px rgba(255, 137, 0, .7));
+    }
+    .hero-art .rocket-smoke { position: absolute; z-index: 0; left: 50%; top: 78%; width: 0; height: 0; pointer-events: none; }
+    .hero-art .rocket-smoke span {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--size);
+      height: var(--size);
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #FFFDF8 0 35%, #F3E6D7 70%, #E8D7C4 100%);
+      box-shadow: inset -3px -4px 0 rgba(25, 84, 92, .06);
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(.2);
+    }
+    .hero-art .deco { position: absolute; pointer-events: none; }
+    .hero-art .cloud { width: 120px; fill: #fff; opacity: .9; }
+    .hero-art .spark { fill: var(--amarillo); }
+
+    /* Fuego + humo: CSS compartido por los cinco ejemplos. */
+    .hero-art.is-firing .rocket-flame { animation: rocket-flame 1.6s linear both; }
+    .hero-art.is-firing .rocket-smoke span { animation: rocket-smoke 2.2s ease-out both; animation-delay: var(--delay, 0ms); }
+
+    /* Ejemplo 1: la implementación que ya usa la portada. */
+    #demo-css .hero-art.is-firing .rocket-trick { animation: rocket-launch 3s ease-in-out both; }
+
+    @keyframes rocket-flame {
+      0% { opacity: 0; transform: translateX(-50%) scale(.25, .2); }
+      8% { opacity: .85; transform: translateX(-50%) scale(.65, .45); }
+      14% { opacity: .55; transform: translateX(-50%) scale(.6, .6) rotate(-3deg); }
+      22% { opacity: .95; transform: translateX(-50%) scale(.85, .95) rotate(2deg); }
+      30% { opacity: 1; transform: translateX(-50%) scale(1.05, 1.35) rotate(-2deg); }
+      42% { opacity: .95; transform: translateX(-50%) scale(.95, 1.55) rotate(1deg); }
+      56% { opacity: .6; transform: translateX(-50%) scale(.75, 1.2); }
+      70% { opacity: 0; transform: translateX(-50%) scale(.4, .5); }
+      100% { opacity: 0; transform: translateX(-50%) scale(.2, .2); }
+    }
+    @keyframes rocket-smoke {
+      0% { opacity: 0; transform: translate(-50%, -50%) scale(.25); }
+      10% { opacity: .9; transform: translate(-50%, -50%) scale(.72); }
+      28% { opacity: .75; transform: translate(calc(-50% + var(--dx) * .65), calc(-50% + var(--dy) * .55)) scale(calc(var(--s) * .92)); }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) * 1.7)) scale(var(--s)); }
+    }
+    @keyframes rocket-launch {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      3% { transform: translate(-3px, 1px) rotate(-1.2deg) scale(1); }
+      6% { transform: translate(3px, 0) rotate(1.2deg) scale(1); }
+      9% { transform: translate(-2px, 2px) rotate(-1deg) scale(1.02, .97); }
+      12% { transform: translate(2px, 1px) rotate(1deg) scale(1.02, .97); }
+      15% { transform: translate(-2px, 2px) rotate(-.8deg) scale(1.02, .96); }
+      18% { transform: translate(2px, 3px) rotate(.8deg) scale(1.04, .94); }
+      22% { transform: translateY(4px) rotate(0deg) scale(1.05, .93); }
+      28% { transform: translateY(-10px) rotate(2deg) scale(1.01, .99); }
+      40% { transform: translateY(-52%) rotate(0deg) scale(.94); }
+      52% { transform: translateY(-165%) rotate(4deg) scale(.78); }
+      60% { transform: translateY(-165%) rotate(4deg) scale(.78); }
+      74% { transform: translateY(-62%) rotate(-2deg) scale(.92); }
+      84% { transform: translateY(0) rotate(0deg) scale(1.03, .96); }
+      88% { transform: translateY(-12px) rotate(-1deg) scale(.99, 1.01); }
+      92% { transform: translateY(0) rotate(.5deg) scale(1.015, .985); }
+      96% { transform: translateY(-3px) rotate(0deg) scale(1); }
+      100% { transform: translateY(0) rotate(0deg) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Laboratorio · Fase Uno</p>
+    <h1>Un cohete, cinco formas de despegarlo</h1>
+    <p class="lead">La misma secuencia de la portada —ignición, humo, despegue, vuelta y rebote— armada con distintas herramientas. El fuego y el humo son CSS compartido; lo que cambia es cómo se mueve el cohete.</p>
+    <div class="top-row">
+      <button class="btn btn-all" id="play-all" type="button">Reproducir los cinco</button>
+      <p class="hint">Se reproduce una vez al cargar (salvo si preferís movimiento reducido). Cada tarjeta tiene su botón para repetirlo.</p>
+    </div>
+  </header>
+
+  <main class="grid">
+    <article class="demo" id="demo-css">
+      <header class="demo-head">
+        <div><span class="chip">La actual</span><h2>CSS keyframes</h2></div>
+        <span class="lib-meta">0 KB extra</span>
+      </header>
+      <p class="desc">Lo que corre hoy en la portada: keyframes nativos y una clase que se agrega y se saca. El JS solo dispara y espera el <code>animationend</code>.</p>
+      <div class="stage" data-stage></div>
+      <div class="demo-foot">
+        <button class="btn play" type="button" disabled aria-label="Reproducir el despegue con CSS keyframes">Cargando…</button>
+        <a class="doc-link" href="https://developer.mozilla.org/es/docs/Web/CSS/@keyframes" target="_blank" rel="noopener noreferrer">MDN ↗</a>
+      </div>
+    </article>
+
+    <article class="demo" id="demo-waapi">
+      <header class="demo-head">
+        <div><span class="chip">Nativa</span><h2>Web Animations API</h2></div>
+        <span class="lib-meta">0 KB extra</span>
+      </header>
+      <p class="desc">La misma secuencia con <code>element.animate()</code>. Sin librería: el array de keyframes y sus tiempos están escritos a mano en JavaScript.</p>
+      <div class="stage" data-stage></div>
+      <div class="demo-foot">
+        <button class="btn play" type="button" disabled aria-label="Reproducir el despegue con Web Animations API">Cargando…</button>
+        <a class="doc-link" href="https://developer.mozilla.org/es/docs/Web/API/Element/animate" target="_blank" rel="noopener noreferrer">MDN ↗</a>
+      </div>
+    </article>
+
+    <article class="demo" id="demo-gsap">
+      <header class="demo-head">
+        <div><span class="chip">Librería</span><h2>GSAP</h2></div>
+        <span class="lib-meta">v3.15.1</span>
+      </header>
+      <p class="desc">Una timeline con posiciones absolutas: cada tramo se acomoda y se lee como una partitura. Es la opción más cómoda si la animación crece.</p>
+      <div class="stage" data-stage></div>
+      <div class="demo-foot">
+        <button class="btn play" type="button" disabled aria-label="Reproducir el despegue con GSAP">Cargando…</button>
+        <a class="doc-link" href="https://gsap.com/docs/v3/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+      </div>
+    </article>
+
+    <article class="demo" id="demo-motion">
+      <header class="demo-head">
+        <div><span class="chip">Librería</span><h2>Motion</h2></div>
+        <span class="lib-meta">v15.0.3</span>
+      </header>
+      <p class="desc">Un solo <code>animate()</code> con arrays de valores y un vector de <code>times</code>. Motor híbrido entre Web Animations API y su propia implementación.</p>
+      <div class="stage" data-stage></div>
+      <div class="demo-foot">
+        <button class="btn play" type="button" disabled aria-label="Reproducir el despegue con Motion">Cargando…</button>
+        <a class="doc-link" href="https://motion.dev/docs/animate" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+      </div>
+    </article>
+
+    <article class="demo" id="demo-anime">
+      <header class="demo-head">
+        <div><span class="chip">Librería</span><h2>Anime.js</h2></div>
+        <span class="lib-meta">v5.1.0</span>
+      </header>
+      <p class="desc">Keyframes con duración propia dentro de un objeto. API compacta y buena para SVG, <code>stagger</code> y secuencias.</p>
+      <div class="stage" data-stage></div>
+      <div class="demo-foot">
+        <button class="btn play" type="button" disabled aria-label="Reproducir el despegue con Anime.js">Cargando…</button>
+        <a class="doc-link" href="https://animejs.com/documentation/" target="_blank" rel="noopener noreferrer">Docs ↗</a>
+      </div>
+    </article>
+  </main>
+
+  <footer class="top" style="padding-top:0;padding-bottom:32px">
+    <p class="hint">Página de prueba aislada: no está enlazada desde el sitio ni modifica la portada. El cohete es el mismo SVG de Fase Uno.</p>
+  </footer>
+
+  <template id="rocket-stage-template">
+    <div class="hero-art" aria-hidden="true">
+      <div class="sun"></div>
+      <div class="ring"></div>
+      <div class="rocket-float">
+        <div class="rocket-smoke">
+          <span style="--size:46px;--dx:-28px;--dy:36px;--s:1.55;--delay:0ms"></span>
+          <span style="--size:40px;--dx:32px;--dy:30px;--s:1.65;--delay:60ms"></span>
+          <span style="--size:30px;--dx:-48px;--dy:20px;--s:1.5;--delay:130ms"></span>
+          <span style="--size:28px;--dx:54px;--dy:22px;--s:1.55;--delay:180ms"></span>
+          <span style="--size:24px;--dx:2px;--dy:40px;--s:1.8;--delay:90ms"></span>
+          <span style="--size:20px;--dx:-72px;--dy:34px;--s:1.6;--delay:240ms"></span>
+          <span style="--size:18px;--dx:70px;--dy:33px;--s:1.6;--delay:260ms"></span>
+        </div>
+        <div class="rocket-trick">
+          <span class="rocket-flame"></span>
+          <img class="rocket" src="../isotipo-fase-uno.svg" alt="" draggable="false" />
+        </div>
+      </div>
+      <svg class="deco cloud" style="left:-4%; top:62%" viewBox="0 0 120 60"><path d="M24 58a20 20 0 0 1-2-39.9A28 28 0 0 1 76 14a22 22 0 0 1 20 22 18 18 0 0 1-2 22z"/></svg>
+      <svg class="deco cloud" style="right:-2%; top:8%; width:90px" viewBox="0 0 120 60"><path d="M24 58a20 20 0 0 1-2-39.9A28 28 0 0 1 76 14a22 22 0 0 1 20 22 18 18 0 0 1-2 22z"/></svg>
+      <svg class="deco spark" style="right:6%; bottom:14%; width:34px" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z"/></svg>
+      <svg class="deco spark" style="left:10%; top:6%; width:22px; fill:#2AAE9B" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z"/></svg>
+    </div>
+  </template>
+
+  <script>
+    (function () {
+      var template = document.getElementById('rocket-stage-template');
+      document.querySelectorAll('[data-stage]').forEach(function (host) {
+        host.appendChild(template.content.cloneNode(true));
+      });
+
+      // Mismos cuadros que los @keyframes de la portada. Las Y expresadas en
+      // porcentaje (yp) se convierten a píxeles con el alto real de cada cohete.
+      window.FU_ROCKET_FRAMES = [
+        { t: 0.00, x: 0,  y: 0,   yp: 0,    r: 0,   sx: 1,     sy: 1 },
+        { t: 0.09, x: -3, y: 1,   yp: 0,    r: -1.2, sx: 1,    sy: 1 },
+        { t: 0.18, x: 3,  y: 0,   yp: 0,    r: 1.2, sx: 1,     sy: 1 },
+        { t: 0.27, x: -2, y: 2,   yp: 0,    r: -1,  sx: 1.02,  sy: .97 },
+        { t: 0.36, x: 2,  y: 1,   yp: 0,    r: 1,   sx: 1.02,  sy: .97 },
+        { t: 0.45, x: -2, y: 2,   yp: 0,    r: -.8, sx: 1.02,  sy: .96 },
+        { t: 0.54, x: 2,  y: 3,   yp: 0,    r: .8,  sx: 1.04,  sy: .94 },
+        { t: 0.66, x: 0,  y: 4,   yp: 0,    r: 0,   sx: 1.05,  sy: .93 },
+        { t: 0.84, x: 0,  y: -10, yp: 0,    r: 2,   sx: 1.01,  sy: .99 },
+        { t: 1.20, x: 0,  y: 0,   yp: -52,  r: 0,   sx: .94,   sy: .94 },
+        { t: 1.56, x: 0,  y: 0,   yp: -165, r: 4,   sx: .78,   sy: .78 },
+        { t: 1.80, x: 0,  y: 0,   yp: -165, r: 4,   sx: .78,   sy: .78 },
+        { t: 2.22, x: 0,  y: 0,   yp: -62,  r: -2,  sx: .92,   sy: .92 },
+        { t: 2.52, x: 0,  y: 0,   yp: 0,    r: 0,   sx: 1.03,  sy: .96 },
+        { t: 2.64, x: 0,  y: -12, yp: 0,    r: -1,  sx: .99,   sy: 1.01 },
+        { t: 2.76, x: 0,  y: 0,   yp: 0,    r: .5,  sx: 1.015, sy: .985 },
+        { t: 2.88, x: 0,  y: -3,  yp: 0,    r: 0,   sx: 1,     sy: 1 },
+        { t: 3.00, x: 0,  y: 0,   yp: 0,    r: 0,   sx: 1,     sy: 1 }
+      ];
+
+      var H = {
+        start: function (art) {
+          art.classList.remove('is-firing');
+          void art.offsetWidth;
+          art.classList.add('is-firing');
+        },
+        stop: function (art) { art.classList.remove('is-firing'); },
+        busy: function (btn) { btn.disabled = true; btn.textContent = 'En vuelo…'; },
+        idle: function (btn) { btn.disabled = false; btn.textContent = 'Reproducir despegue'; }
+      };
+      window.fuDemo = H;
+      window.fuDemoFail = function (demo, error) {
+        console.error(error);
+        demo.classList.add('is-failed');
+        var btn = demo.querySelector('.play');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'No se pudo cargar la librería';
+        }
+      };
+
+      function pxY(frame, height) {
+        return frame.y + (frame.yp / 100) * height;
+      }
+
+      function transformString(frame, height) {
+        return 'translate(' + frame.x + 'px, ' + pxY(frame, height) + 'px) rotate(' + frame.r + 'deg) scale(' + frame.sx + ', ' + frame.sy + ')';
+      }
+
+      window.fuRocketTransform = transformString;
+      window.fuRocketPxY = pxY;
+
+      // --- Ejemplo 1: CSS keyframes ---
+      (function () {
+        var demo = document.getElementById('demo-css');
+        var btn = demo.querySelector('.play');
+        var art = demo.querySelector('.hero-art');
+        var rocket = demo.querySelector('.rocket-trick');
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          H.busy(btn);
+          H.start(art);
+        });
+        rocket.addEventListener('animationend', function (event) {
+          if (event.target !== rocket || event.animationName !== 'rocket-launch') return;
+          H.stop(art);
+          H.idle(btn);
+        });
+        H.idle(btn);
+      })();
+
+      // --- Ejemplo 2: Web Animations API ---
+      (function () {
+        var demo = document.getElementById('demo-waapi');
+        var btn = demo.querySelector('.play');
+        var art = demo.querySelector('.hero-art');
+        var rocket = demo.querySelector('.rocket-trick');
+        btn.addEventListener('click', function () {
+          if (btn.disabled) return;
+          var height = rocket.offsetHeight;
+          var frames = window.FU_ROCKET_FRAMES.map(function (frame) {
+            return { offset: frame.t / 3, transform: transformString(frame, height), easing: 'ease-in-out' };
+          });
+          H.busy(btn);
+          H.start(art);
+          var animation;
+          try {
+            animation = rocket.animate(frames, { duration: 3000 });
+          } catch (error) {
+            H.stop(art);
+            H.idle(btn);
+            console.error(error);
+            return;
+          }
+          animation.finished.then(function () {
+            H.stop(art);
+            H.idle(btn);
+          }, function () {});
+        });
+        H.idle(btn);
+      })();
+
+      document.getElementById('play-all').addEventListener('click', function () {
+        document.querySelectorAll('.demo .play:not(:disabled)').forEach(function (btn) { btn.click(); });
+      });
+
+      window.addEventListener('load', function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        window.setTimeout(function () {
+          document.querySelectorAll('.demo .play:not(:disabled)').forEach(function (btn) { btn.click(); });
+        }, 500);
+      });
+    })();
+  </script>
+
+  <!-- GSAP -->
+  <script type="module">
+    const demo = document.getElementById('demo-gsap');
+    const btn = demo.querySelector('.play');
+    try {
+      const mod = await import('https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js');
+      const gsap = mod.gsap || mod.default;
+      const H = window.fuDemo;
+      const art = demo.querySelector('.hero-art');
+      const rocket = demo.querySelector('.rocket-trick');
+      const frames = window.FU_ROCKET_FRAMES;
+      let height = 0;
+      let timeline;
+
+      function build() {
+        height = rocket.offsetHeight;
+        timeline = gsap.timeline({
+          paused: true,
+          defaults: { ease: 'power1.inOut' },
+          onComplete: function () { H.stop(art); H.idle(btn); }
+        });
+        timeline.set(rocket, { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1 }, 0);
+        for (let i = 1; i < frames.length; i++) {
+          const frame = frames[i];
+          timeline.to(rocket, {
+            x: frame.x,
+            y: window.fuRocketPxY(frame, height),
+            rotation: frame.r,
+            scaleX: frame.sx,
+            scaleY: frame.sy,
+            duration: frame.t - frames[i - 1].t
+          }, frames[i - 1].t);
+        }
+        return timeline;
+      }
+
+      build();
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        H.busy(btn);
+        H.start(art);
+        if (rocket.offsetHeight !== height) {
+          timeline.kill();
+          build();
+        }
+        timeline.restart();
+      });
+      H.idle(btn);
+    } catch (error) {
+      window.fuDemoFail(demo, error);
+    }
+  </script>
+
+  <!-- Motion -->
+  <script type="module">
+    const demo = document.getElementById('demo-motion');
+    const btn = demo.querySelector('.play');
+    try {
+      const mod = await import('https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm');
+      const animate = mod.animate;
+      const H = window.fuDemo;
+      const art = demo.querySelector('.hero-art');
+      const rocket = demo.querySelector('.rocket-trick');
+      const frames = window.FU_ROCKET_FRAMES;
+      const times = frames.map(function (frame) { return frame.t / 3; });
+      const height = rocket.offsetHeight;
+      const values = {
+        x: frames.map(function (frame) { return frame.x; }),
+        y: frames.map(function (frame) { return window.fuRocketPxY(frame, height); }),
+        rotate: frames.map(function (frame) { return frame.r; }),
+        scaleX: frames.map(function (frame) { return frame.sx; }),
+        scaleY: frames.map(function (frame) { return frame.sy; })
+      };
+
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        H.busy(btn);
+        H.start(art);
+        let animation;
+        try {
+          animation = animate(rocket, values, { duration: 3, times: times, ease: 'easeInOut' });
+        } catch (error) {
+          H.stop(art);
+          H.idle(btn);
+          console.error(error);
+          return;
+        }
+        animation.finished.then(function () {
+          H.stop(art);
+          H.idle(btn);
+        }, function () {});
+      });
+      H.idle(btn);
+    } catch (error) {
+      window.fuDemoFail(demo, error);
+    }
+  </script>
+
+  <!-- Anime.js -->
+  <script type="module">
+    const demo = document.getElementById('demo-anime');
+    const btn = demo.querySelector('.play');
+    try {
+      const mod = await import('https://cdn.jsdelivr.net/npm/animejs@5.1.0/dist/bundles/anime.esm.min.js');
+      const animate = mod.animate;
+      const H = window.fuDemo;
+      const art = demo.querySelector('.hero-art');
+      const rocket = demo.querySelector('.rocket-trick');
+      const frames = window.FU_ROCKET_FRAMES;
+
+      btn.addEventListener('click', function () {
+        if (btn.disabled) return;
+        const height = rocket.offsetHeight;
+        const keyframes = frames.slice(1).map(function (frame, index) {
+          const previous = frames[index];
+          return {
+            x: frame.x,
+            y: window.fuRocketPxY(frame, height),
+            rotate: frame.r,
+            scaleX: frame.sx,
+            scaleY: frame.sy,
+            duration: (frame.t - previous.t) * 1000
+          };
+        });
+        H.busy(btn);
+        H.start(art);
+        try {
+          animate(rocket, {
+            keyframes: keyframes,
+            ease: 'inOutQuad',
+            onComplete: function () { H.stop(art); H.idle(btn); }
+          });
+        } catch (error) {
+          H.stop(art);
+          H.idle(btn);
+          console.error(error);
+        }
+      });
+      H.idle(btn);
+    } catch (error) {
+      window.fuDemoFail(demo, error);
+    }
+  </script>
+</body>
+</html>
