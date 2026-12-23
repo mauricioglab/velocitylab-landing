@@ -145,30 +145,7 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
     white-space: nowrap;
     margin-right: auto;
   }
-  .sh-brand-logo { height: 58px; width: auto; display: block; transform-origin: 50% 50%; }
-  .sh-brand-logo.logo-hop { transform-origin: 50% 100%; animation: logo-hop 1.35s ease-in-out both; will-change: transform; }
-  .sh-brand-logo.logo-spin { animation: logo-spin 1.15s ease-in-out both; will-change: transform; }
-  @keyframes logo-hop {
-    0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
-    8% { transform: translateY(1px) rotate(0deg) scale(1.03, .95); }
-    22% { transform: translateY(-5px) rotate(-1.4deg) scale(1, 1.02); }
-    36% { transform: translateY(0) rotate(1.1deg) scale(1.03, .96); }
-    44% { transform: translateY(0) rotate(0deg) scale(1, 1); }
-    56% { transform: translateY(-3.5px) rotate(-1deg) scale(1, 1.01); }
-    68% { transform: translateY(0) rotate(.6deg) scale(1.02, .98); }
-    79% { transform: translateY(-1.5px) rotate(-.3deg) scale(1, 1); }
-    88% { transform: translateY(0) rotate(.2deg) scale(1.006, .995); }
-  }
-  @keyframes logo-spin {
-    0%, 100% { transform: perspective(800px) translateY(0) rotateY(0deg); }
-    18% { transform: perspective(800px) translateY(-3px) rotateY(120deg); }
-    55% { transform: perspective(800px) translateY(-4px) rotateY(250deg); }
-    82% { transform: perspective(800px) translateY(0) rotateY(350deg); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .sh-brand-logo.logo-hop,
-    .sh-brand-logo.logo-spin { animation: none; }
-  }
+  .sh-brand-logo { height: 58px; width: auto; display: block; }
 
   .sh-nav { position: relative; flex: none; }
   .sh-nav ul { display: flex; align-items: center; gap: 0.15rem; list-style: none; margin: 0; padding: 0; }
@@ -272,77 +249,3 @@ const isCurrent = (id: string, children?: { id: string }[]) =>
     .sh-brand-logo { height: 48px; }
   }
 </style>
-
-<script is:inline>
-(function () {
-  const logo = document.querySelector('.sh-brand-logo');
-  if (!logo) return;
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (reduceMotion.matches) return;
-
-  const kinds = ['logo-hop', 'logo-spin'];
-  let kindIndex = 0;
-  let timer = null;
-  let animating = false;
-
-  function clearTimer() {
-    if (timer !== null) {
-      window.clearTimeout(timer);
-      timer = null;
-    }
-  }
-
-  function schedule(delay) {
-    clearTimer();
-    timer = window.setTimeout(play, delay);
-  }
-
-  function finish() {
-    animating = false;
-    logo.classList.remove('logo-hop', 'logo-spin');
-    if (!document.hidden && !reduceMotion.matches) {
-      schedule(12000 + Math.random() * 12000);
-    }
-  }
-
-  function play() {
-    timer = null;
-    if (document.hidden || reduceMotion.matches) return;
-
-    logo.classList.remove('logo-hop', 'logo-spin');
-    void logo.offsetWidth;
-    animating = true;
-    logo.classList.add(kinds[kindIndex % kinds.length]);
-    kindIndex += 1;
-  }
-
-  logo.addEventListener('animationend', function (event) {
-    if (event.target === logo) finish();
-  });
-  logo.addEventListener('animationcancel', function (event) {
-    if (event.target === logo) finish();
-  });
-
-  document.addEventListener('visibilitychange', function () {
-    if (document.hidden) {
-      clearTimer();
-    } else if (!animating) {
-      schedule(2500 + Math.random() * 2500);
-    }
-  });
-
-  reduceMotion.addEventListener('change', function (event) {
-    if (event.matches) {
-      clearTimer();
-      animating = false;
-      logo.classList.remove('logo-hop', 'logo-spin');
-    } else if (!document.hidden && !animating) {
-      schedule(2500 + Math.random() * 2500);
-    }
-  });
-
-  // Primera aparición a los pocos segundos; después, una pausa larga y variable.
-  schedule(4500 + Math.random() * 3500);
-})();
-</script>

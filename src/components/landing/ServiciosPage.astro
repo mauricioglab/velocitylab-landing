@@ -88,13 +88,40 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
     .hero-art { position: relative; aspect-ratio: 1; max-width: 460px; width: 100%; justify-self: center; }
     .hero-art .sun { position: absolute; inset: 8% 6% 6% 10%; border-radius: 50%; background: #FFD79A; }
     .hero-art .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px dashed rgba(25, 84, 92,.25); animation: spin 60s linear infinite; }
-    .hero-art img.rocket { position: absolute; left: 8%; top: 12%; width: 84%; height: auto; animation: float 5s ease-in-out infinite; filter: drop-shadow(0 18px 0 rgba(25, 84, 92,.08)); }
+    .hero-art .rocket-float { position: absolute; left: 8%; top: 12%; width: 84%; animation: float 5s ease-in-out infinite; }
+    .hero-art .rocket-trick { transform-origin: 50% 50%; }
+    .hero-art .rocket { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 0 rgba(25, 84, 92,.08)); }
+    .hero-art.is-rocket-hop .rocket-float,
+    .hero-art.is-rocket-spin .rocket-float { animation-play-state: paused; }
+    .hero-art.is-rocket-hop .rocket-trick { animation: rocket-hop 1.45s ease-in-out both; }
+    .hero-art.is-rocket-spin .rocket-trick { animation: rocket-spin 1.7s ease-in-out both; }
     .deco { position: absolute; pointer-events: none; }
     .cloud { width: 120px; fill: #fff; opacity: .9; }
     .spark { fill: var(--amarillo); }
     @keyframes float { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes twinkle { 0%,100% { transform: scale(1) rotate(0); opacity: 1; } 50% { transform: scale(.7) rotate(20deg); opacity: .6; } }
+    @keyframes rocket-hop {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      8% { transform: translateY(4px) rotate(0deg) scale(1.03, .95); }
+      22% { transform: translateY(-24px) rotate(-3deg) scale(.98, 1.02); }
+      36% { transform: translateY(0) rotate(2.5deg) scale(1.025, .965); }
+      45% { transform: translateY(0) rotate(0deg) scale(1); }
+      57% { transform: translateY(-14px) rotate(-2deg) scale(.99, 1.01); }
+      69% { transform: translateY(0) rotate(1.5deg) scale(1.02, .98); }
+      80% { transform: translateY(-6px) rotate(-.8deg) scale(1); }
+      89% { transform: translateY(0) rotate(.5deg) scale(1.01, .99); }
+      96% { transform: translateY(-1px) rotate(0deg) scale(1); }
+    }
+    @keyframes rocket-spin {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+      12% { transform: translateY(-4px) rotate(-8deg) scale(.98); }
+      32% { transform: translateY(-20px) rotate(75deg) scale(.85); }
+      55% { transform: translateY(-24px) rotate(205deg) scale(.82); }
+      78% { transform: translateY(-10px) rotate(320deg) scale(.9); }
+      92% { transform: translateY(0) rotate(358deg) scale(1.01); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    }
     .twinkle { animation: twinkle 3s ease-in-out infinite; }
 
     /* Secciones */
@@ -161,7 +188,7 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
       .final .box { padding: 48px 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .hero-art img.rocket, .hero-art .ring, .twinkle { animation: none; }
+      .hero-art .rocket-float, .hero-art .rocket-trick, .hero-art .ring, .twinkle { animation: none !important; }
       .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
@@ -189,7 +216,11 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
         <div class="hero-art" aria-hidden="true">
           <div class="sun"></div>
           <div class="ring"></div>
-          <img class="rocket" src="/isotipo-fase-uno.svg" alt="" />
+          <div class="rocket-float">
+            <div class="rocket-trick">
+              <img class="rocket" src="/isotipo-fase-uno.svg" alt="" />
+            </div>
+          </div>
           <svg class="deco cloud" style="left:-4%; top:62%" viewBox="0 0 120 60"><path d="M24 58a20 20 0 0 1-2-39.9A28 28 0 0 1 76 14a22 22 0 0 1 20 22 18 18 0 0 1-2 22z"/></svg>
           <svg class="deco cloud" style="right:-2%; top:8%; width:90px" viewBox="0 0 120 60"><path d="M24 58a20 20 0 0 1-2-39.9A28 28 0 0 1 76 14a22 22 0 0 1 20 22 18 18 0 0 1-2 22z"/></svg>
           <svg class="deco spark twinkle" style="right:6%; bottom:14%; width:34px" viewBox="0 0 24 24"><path d="M12 0C13 7 17 11 24 12 17 13 13 17 12 24 11 17 7 13 0 12 7 11 11 7 12 0Z"/></svg>
@@ -316,6 +347,57 @@ const defaultIcon = 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 
         document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
       } else {
         document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('is-visible'); });
+      }
+
+      // Cohete de portada: además del flotado suave, cada tanto hace un salto o una pirueta.
+      var art = document.querySelector('.hero-art');
+      var trick = art ? art.querySelector('.rocket-trick') : null;
+      if (art && trick && !reduceMotion) {
+        var kinds = ['is-rocket-hop', 'is-rocket-spin'];
+        var kindIndex = 0;
+        var trickTimer = null;
+        var trickRunning = false;
+
+        var clearTrickTimer = function () {
+          if (trickTimer !== null) {
+            window.clearTimeout(trickTimer);
+            trickTimer = null;
+          }
+        };
+
+        var scheduleTrick = function (delay) {
+          clearTrickTimer();
+          trickTimer = window.setTimeout(playTrick, delay);
+        };
+
+        var finishTrick = function () {
+          trickRunning = false;
+          art.classList.remove(kinds[0], kinds[1]);
+          if (!document.hidden) scheduleTrick(14000 + Math.random() * 14000);
+        };
+
+        var playTrick = function () {
+          trickTimer = null;
+          if (document.hidden) return;
+          art.classList.remove(kinds[0], kinds[1]);
+          void trick.offsetWidth;
+          trickRunning = true;
+          art.classList.add(kinds[kindIndex % kinds.length]);
+          kindIndex += 1;
+        };
+
+        trick.addEventListener('animationend', function (event) {
+          if (event.target === trick && trickRunning) finishTrick();
+        });
+        trick.addEventListener('animationcancel', function (event) {
+          if (event.target === trick && trickRunning) finishTrick();
+        });
+        document.addEventListener('visibilitychange', function () {
+          if (document.hidden) clearTrickTimer();
+          else if (!trickRunning) scheduleTrick(2500 + Math.random() * 2500);
+        });
+
+        scheduleTrick(5000 + Math.random() * 3000);
       }
     })();
   </script>
