@@ -1,6 +1,7 @@
 ---
 import ContactModal from '../landing/ContactModal.astro';
 import { getSiteNav, type Lang } from '../../data/site-nav';
+import { SITE_CONFIG } from '../../data/config';
 
 interface Props {
   lang?: Lang;
@@ -14,6 +15,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <p>
     &copy; {year} {nav.brand.name} &middot; Córdoba, Argentina &middot;
+    <a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a> &middot;
     <a href="#contacto" data-contact-trigger>{lang === 'es' ? 'Contacto' : 'Contact'}</a> &middot;
     <a href={`/${lang}/privacidad/`}>{lang === 'es' ? 'Privacidad' : 'Privacy'}</a>
   </p>

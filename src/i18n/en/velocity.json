@@ -19,7 +19,6 @@
     "members": [
       {
         "name": "Mauricio González",
-        "role": "Software development & applied AI",
         "bio": "Philosophy teacher and Computer Systems Analyst. He teaches software development and applied artificial intelligence, and works as a developer and technical lead.",
         "photo": "/equipo/mauricio.webp",
         "alt": "Mauricio González smiling at his desk",
@@ -27,7 +26,6 @@
       },
       {
         "name": "Fernanda Tárraga",
-        "role": "Functional analysis & data",
         "bio": "Functional systems analyst and data analyst, focused on data quality. She worked with policy and billing data in the insurance sector and trained in web development and Scrum.",
         "photo": "/equipo/fernanda.webp",
         "alt": "Fernanda Tárraga smiling at her desk",

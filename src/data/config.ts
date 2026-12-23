@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   siteId: 'velocity',
 
   // Contacto
-  email: 'mauriciogcode@gmail.com',
+  email: 'contacto@faseuno.com.ar',
   // Formspree endpoint para el formulario de contacto
   formspreeEndpoint: 'https://formspree.io/f/xlgbvgek',
   // reCAPTCHA v2 (casilla) para el botón Enviar. Vacío = sin captcha.

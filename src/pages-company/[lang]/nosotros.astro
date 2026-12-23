@@ -27,7 +27,6 @@ const newTab = lang === 'es' ? '(se abre en una pestaña nueva)' : '(opens in a 
     .member-photo { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #F1D9C2; border-bottom: 2px solid #19545C; }
     .member-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
     .member-body { display: flex; flex-direction: column; flex: 1; padding: 24px 24px 26px; }
-    .member-role { margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-size: .78rem; font-weight: 800; letter-spacing: .09em; line-height: 1.3; text-transform: uppercase; color: #0B766E; }
     .member-name { margin: 0 0 10px; font-family: 'Bricolage Grotesque', sans-serif; font-size: 1.55rem; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
     .member-bio { margin: 0 0 20px; font-size: .98rem; line-height: 1.6; color: rgba(25, 84, 92,.9); }
     .member-link { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 7px; padding: 10px 17px; border: 2px solid #19545C; border-radius: 999px; font-size: .88rem; font-weight: 700; line-height: 1.25; color: #19545C; text-decoration: none; overflow-wrap: anywhere; transition: background .15s ease, color .15s ease; }
@@ -58,13 +57,12 @@ const newTab = lang === 'es' ? '(se abre en una pestaña nueva)' : '(opens in a 
       <h2 class="section-title">{content.team.title}</h2>
       <p class="section-lead">{content.team.lead}</p>
       <div class="team-grid">
-        {content.team.members.map((m: { name: string; role: string; bio: string; photo: string; alt: string; href: string }) => (
+        {content.team.members.map((m: { name: string; bio: string; photo: string; alt: string; href: string }) => (
           <article class="member">
             <figure class="member-photo">
               <img src={m.photo} alt={m.alt} width="960" height="720" loading="lazy" decoding="async" />
             </figure>
             <div class="member-body">
-              <p class="member-role">{m.role}</p>
               <h3 class="member-name">{m.name}</h3>
               <p class="member-bio">{m.bio}</p>
               <a class="member-link" href={m.href} target="_blank" rel="noopener noreferrer">
